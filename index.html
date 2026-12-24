@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Мониторинг выпусков Roblox ОТ</title>
+  <title>Моніторинг випусків Roblox ОТ</title>
   <style>
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -686,12 +686,13 @@
     async function loadCityCsv(city, silent = false) {
       if (!city || !city.csvUrl) return;
       try {
-        const res = await fetch(city.csvUrl, { cache: "no-store" });
+        const url = city.csvUrl + (city.csvUrl.includes("?") ? "&" : "?") + "_t=" + Date.now();
+        const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         const parsed = parseCSV(text);
         if (!parsed.length) {
-          console.warn("CSV вернул 0 строк (возможно, кэш или пустой лист):", text.slice(0, 200));
+          console.warn("CSV вернул 0 строк:", text.slice(0, 200));
           throw new Error("Empty CSV");
         }
         state.cityRecords[city.id] = parsed;
@@ -704,6 +705,77 @@
           box.innerHTML = `<div class="empty-msg">Не удалось загрузить данные из таблицы (${escapeHtml(err.message)}). Проверь доступ к CSV.</div>`;
         }
       }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".lang-switcher a").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          state.lang = a.dataset.lang;
+          safeSetStorage(STORAGE_LANG_KEY, state.lang);
+          applyLanguage();
+        });
+      });
+
+      document.getElementById("cityLinks").addEventListener("click", (e) => {
+        const link = e.target.closest("a[data-city-id]");
+        if (!link) return;
+        e.preventDefault();
+        state.activeCityId = link.dataset.cityId;
+        saveCities();
+        applyLanguage();
+        const city = getActiveCity();
+        if (city.csvUrl) loadCityCsv(city, true);
+      });
+
+      document.getElementById("formByDate").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = document.getElementById("dateInput").value || TODAY_ISO;
+        const includeLow = document.getElementById("includeLowCheck").checked;
+        renderView({ mode: "date", date, includeLow });
+      });
+
+      document.getElementById("formByRoute").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = document.getElementById("routeTypeSelect").value;
+        const route = document.getElementById("routeInput").value.trim();
+        if (!route) return;
+        renderView({ mode: "route", type, route });
+      });
+
+      document.getElementById("formByVehicle").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = document.getElementById("bortTypeSelect").value;
+        const bort = document.getElementById("bortInput").value.trim();
+        if (!bort) return;
+        const [y, m] = (document.getElementById("dateInput").value || TODAY_ISO).split("-").map(Number);
+        renderView({ mode: "bort", type, bort, year: y || 2026, month: (m || 12) - 1 });
+      });
+
+      document.getElementById("resultContainer").addEventListener("click", (e) => {
+        const link = e.target.closest("a[data-action]");
+        if (!link) return;
+        e.preventDefault();
+        const action = link.dataset.action;
+        if (action === "date") {
+          const date = link.dataset.date;
+          document.getElementById("dateInput").value = date;
+          renderView({ mode: "date", date, includeLow: document.getElementById("includeLowCheck").checked });
+        } else if (action === "route") {
+          renderView({ mode: "route", type: link.dataset.type, route: link.dataset.route });
+        } else if (action === "bort") {
+          const [y, m] = (document.getElementById("dateInput").value || TODAY_ISO).split("-").map(Number);
+          renderView({ mode: "bort", type: link.dataset.type, bort: link.dataset.bort, year: y || 2026, month: (m || 12) - 1 });
+        }
+      });
+    }
+
+    function initApp() {
+      bindEvents();
+      applyLanguage();
+      renderView({ mode: "date", date: document.getElementById("dateInput").value || TODAY_ISO, includeLow: true });
+      const city = getActiveCity();
+      if (city.csvUrl) loadCityCsv(city, false);
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
