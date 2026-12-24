@@ -807,7 +807,9 @@
     async function loadCityCsv(city, silent = false) {
       if (!city || !city.csvUrl) return;
       try {
-        const res = await fetch(city.csvUrl, { cache: "no-store" });
+        const sep = city.csvUrl.includes("?") ? "&" : "?";
+        const url = `${city.csvUrl}${sep}_cb=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const parsed = parseCSV(await res.text());
         if (!parsed.length) throw new Error("Empty CSV");
