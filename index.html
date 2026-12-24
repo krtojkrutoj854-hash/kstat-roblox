@@ -5,322 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Мониторинг выпусков Roblox ОТ</title>
   <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 13px;
-      color: #000000;
-      background-color: #ffffff;
-      margin: 10px 12px;
-      line-height: 1.4;
-    }
-
-    a {
-      color: #0000ee;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    a:visited {
-      color: #551a8b;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
-
-    .city-links a.active-city {
-      font-weight: bold;
-      color: #000000;
-      text-decoration: none;
-      cursor: default;
-    }
-
-    .city-sep {
-      margin: 0 5px;
-      color: #666666;
-    }
-
-    .lang-switcher {
-      white-space: nowrap;
-      font-size: 12px;
-    }
-
-    .lang-switcher a.active-lang {
-      font-weight: bold;
-      color: #000000;
-      text-decoration: none;
-      cursor: default;
-    }
-
-    hr {
-      border: 0;
-      border-top: 1px solid #999999;
-      margin: 6px 0 10px 0;
-    }
-
-    .action-block {
-      margin-bottom: 12px;
-    }
-
-    .action-title {
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-
-    .form-row {
-      margin-bottom: 10px;
-    }
-
-    .form-label {
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="url"],
-    select {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      padding: 2px 4px;
-      border: 1px solid #767676;
-      background-color: #ffffff;
-      color: #000000;
-    }
-
-    button {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      padding: 2px 10px;
-      border: 1px solid #767676;
-      background-color: #efefef;
-      color: #000000;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background-color: #e2e2e2;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .result-heading {
-      margin: 4px 0 2px 0;
-      font-size: 13px;
-    }
-
-    .result-summary {
-      margin: 0 0 6px 0;
-      font-size: 12px;
-    }
-
-    .kstat-table {
-      border-collapse: collapse;
-      width: 100%;
-      max-width: 900px;
-      margin-top: 4px;
-      font-size: 13px;
-    }
-
-    .kstat-table th {
-      background-color: #777777;
-      color: #ffffff;
-      font-weight: bold;
-      text-align: left;
-      padding: 3px 6px;
-      border: 1px solid #555555;
-    }
-
-    .kstat-table td {
-      padding: 2px 6px;
-      border: 1px solid #333333;
-      vertical-align: top;
-    }
-
-    .kstat-table td.num-col {
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    .bort-link {
-      display: inline-block;
-      margin-right: 6px;
-      color: #000000;
-      text-decoration: none;
-    }
-
-    .bort-link:hover {
-      color: #0000ee;
-      text-decoration: underline;
-    }
-
-    .route-link,
-    .date-link {
-      color: #000000;
-      text-decoration: none;
-    }
-
-    .route-link:hover,
-    .date-link:hover {
-      color: #0000ee;
-      text-decoration: underline;
-    }
-
-    .cal-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 6px 0 8px 0;
-    }
-
-    .cal-month-title {
-      font-size: 18px;
-      font-weight: bold;
-      margin: 0;
-    }
-
-    .cal-table {
-      border-collapse: collapse;
-      width: 100%;
-      max-width: 900px;
-      table-layout: fixed;
-      border-top: 1px solid #cccccc;
-    }
-
-    .cal-table th {
-      padding: 6px 4px;
-      font-weight: normal;
-      text-align: center;
-      border-bottom: 1px solid #cccccc;
-      font-size: 13px;
-    }
-
-    .cal-table td {
-      height: 54px;
-      vertical-align: top;
-      padding: 3px 5px;
-      border: 1px solid #e0e0e0;
-      font-size: 12px;
-      background-color: #ffffff;
-    }
-
-    .cal-table tr.cal-week-alt td {
-      background-color: #fffbe6;
-    }
-
-    .cal-table td.cal-empty {
-      background-color: #f4f4f4;
-    }
-
-    .cal-table td.cal-today {
-      border: 2px solid #5c9ded;
-    }
-
-    .cal-day-num {
-      font-size: 11px;
-      color: #888888;
-      text-align: left;
-    }
-
-    .cal-routes {
-      margin-top: 6px;
-      text-align: center;
-      font-weight: bold;
-      font-size: 13px;
-      color: #000000;
-    }
-
-    .empty-msg {
-      padding: 8px;
-      border: 1px solid #cccccc;
-      background-color: #f9f9f9;
-      margin-top: 6px;
-      max-width: 900px;
-    }
-
-    .settings-panel {
-      margin-top: 10px;
-      padding: 10px;
-      border: 1px solid #999999;
-      background-color: #f7f7f7;
-      max-width: 760px;
-      font-size: 12px;
-    }
-
-    .settings-status {
-      margin-top: 6px;
-      color: #006600;
-    }
-
-    .settings-error {
-      color: #990000;
-    }
-
-    .city-manage-table {
-      border-collapse: collapse;
-      width: 100%;
-      margin: 6px 0 8px 0;
-      font-size: 12px;
-      background-color: #ffffff;
-    }
-
-    .city-manage-table th {
-      background-color: #777777;
-      color: #ffffff;
-      font-weight: bold;
-      text-align: left;
-      padding: 3px 6px;
-      border: 1px solid #555555;
-    }
-
-    .city-manage-table td {
-      padding: 3px 6px;
-      border: 1px solid #999999;
-      vertical-align: middle;
-      word-break: break-all;
-    }
-
-    .city-add-box {
-      border-top: 1px solid #cccccc;
-      margin-top: 8px;
-      padding-top: 8px;
-    }
-
-    .city-add-box label {
-      display: block;
-      margin-bottom: 2px;
-      font-weight: bold;
-    }
-
-    .city-add-box input[type="text"],
-    .city-add-box input[type="url"] {
-      width: 100%;
-      box-sizing: border-box;
-      margin: 2px 0 6px 0;
-    }
-
-    .footer {
-      font-size: 12px;
-      color: #333333;
-    }
-
-    @media (max-width: 600px) {
-      .cal-table td {
-        height: 46px;
-        padding: 2px;
-      }
-      .cal-routes {
-        font-size: 11px;
-      }
-    }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #000; background: #fff; margin: 10px 12px; line-height: 1.4; }
+    a { color: #0000ee; text-decoration: underline; cursor: pointer; }
+    a:visited { color: #551a8b; }
+    .top-bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; margin-bottom: 6px; }
+    .city-links a.active-city, .lang-switcher a.active-lang { font-weight: bold; color: #000; text-decoration: none; cursor: default; }
+    .city-sep { margin: 0 5px; color: #666; }
+    .lang-switcher { white-space: nowrap; font-size: 12px; }
+    hr { border: 0; border-top: 1px solid #999; margin: 6px 0 10px; }
+    .action-block { margin-bottom: 12px; }
+    .action-title { font-weight: bold; margin-bottom: 6px; }
+    .form-row { margin-bottom: 10px; }
+    .form-label { display: block; margin-bottom: 2px; }
+    input[type="text"], input[type="date"], select { font-family: Arial, Helvetica, sans-serif; font-size: 12px; padding: 2px 4px; border: 1px solid #767676; background: #fff; color: #000; }
+    button { font-family: Arial, Helvetica, sans-serif; font-size: 12px; padding: 2px 10px; border: 1px solid #767676; background: #efefef; color: #000; cursor: pointer; }
+    button:hover { background: #e2e2e2; }
+    .hidden { display: none !important; }
+    .result-heading { margin: 4px 0 2px; font-size: 13px; }
+    .result-summary { margin: 0 0 6px; font-size: 12px; }
+    .kstat-table { border-collapse: collapse; width: 100%; max-width: 900px; margin-top: 4px; font-size: 13px; }
+    .kstat-table th { background: #777; color: #fff; font-weight: bold; text-align: left; padding: 3px 6px; border: 1px solid #555; }
+    .kstat-table td { padding: 2px 6px; border: 1px solid #333; vertical-align: top; }
+    .kstat-table td.num-col { text-align: left; white-space: nowrap; }
+    .bort-link, .route-link, .date-link { color: #000; text-decoration: none; margin-right: 6px; }
+    .bort-link:hover, .route-link:hover, .date-link:hover { color: #0000ee; text-decoration: underline; }
+    .cal-header { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; }
+    .cal-month-title { font-size: 18px; font-weight: bold; margin: 0; }
+    .cal-table { border-collapse: collapse; width: 100%; max-width: 900px; table-layout: fixed; border-top: 1px solid #ccc; }
+    .cal-table th { padding: 6px 4px; font-weight: normal; text-align: center; border-bottom: 1px solid #ccc; font-size: 13px; }
+    .cal-table td { height: 54px; vertical-align: top; padding: 3px 5px; border: 1px solid #e0e0e0; font-size: 12px; background: #fff; }
+    .cal-table tr.cal-week-alt td { background: #fffbe6; }
+    .cal-table td.cal-empty { background: #f4f4f4; }
+    .cal-table td.cal-today { border: 2px solid #5c9ded; }
+    .cal-day-num { font-size: 11px; color: #888; }
+    .cal-routes { margin-top: 6px; text-align: center; font-weight: bold; font-size: 13px; }
+    .empty-msg { padding: 8px; border: 1px solid #ccc; background: #f9f9f9; margin-top: 6px; max-width: 900px; }
+    .footer { font-size: 12px; color: #333; }
   </style>
 </head>
 <body>
@@ -332,12 +52,10 @@
       <a href="#en" data-lang="en">EN</a>
     </div>
   </div>
-
   <hr />
 
   <div class="action-block">
     <div id="chooseActionTitle" class="action-title"></div>
-
     <form id="formByDate" class="form-row">
       <span id="labelDispatchFor" class="form-label"></span>
       <input type="date" id="dateInput" value="2026-12-20" />
@@ -347,15 +65,13 @@
         <span id="labelShowLow"></span>
       </label>
     </form>
-
     <form id="formByRoute" class="form-row">
       <span id="labelByRouteTitle" class="form-label"></span>
       <select id="routeTypeSelect"></select>
       <span id="labelRouteWord"></span>
-      <input type="text" id="routeInput" size="10" placeholder="3 / A1M" />
+      <input type="text" id="routeInput" size="10" placeholder="3 / 17" />
       <button type="submit" id="btnShowRoute"></button>
     </form>
-
     <form id="formByVehicle" class="form-row">
       <span id="labelByVehicleTitle" class="form-label"></span>
       <select id="bortTypeSelect"></select>
@@ -364,595 +80,282 @@
       <button type="submit" id="btnShowVehicle"></button>
     </form>
   </div>
-
   <hr />
 
   <div id="resultContainer" class="hidden"></div>
-
   <hr />
-
-  <div class="footer">
-    <span>(C) kstat-clone</span>
-  </div>
+  <div class="footer"><span>(C) kstat-clone</span></div>
 
   <script>
     const STORAGE_LANG_KEY = "kstat_lang";
-    const STORAGE_CITIES_KEY = "kstat_cities";
     const STORAGE_ACTIVE_CITY_KEY = "kstat_active_city";
     const DEFAULT_CITY_ID = "default-city";
     const TODAY_ISO = "2026-12-20";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/1_95dszXCfeTxR8ntLd1lZKpZ9paHiPuarF_cuNvR5_0/gviz/tq?tqx=out:csv";
 
-    const DEMO_DATA = [];
+    const FALLBACK_ROWS = [
+      ["2026-12-20","bus","17","АР5592КН"],["2026-12-20","bus","17","АР5687КН"],["2026-12-20","bus","17","АР1306ІВ"],
+      ["2026-12-20","bus","17","АР0047AF"],["2026-12-20","bus","17","АР0003AF"],["2026-12-20","bus","17","АР1321ІВ"],
+      ["2026-12-20","bus","18","АР6435КН"],["2026-12-20","bus","18","АР1382ІВ"],
+      ["2026-12-20","tram","3","432"],["2026-12-20","tram","3","773"],["2026-12-20","tram","12","393"],
+      ["2026-12-20","tram","15","455"],["2026-12-20","tram","10","454"],
+      ["2026-12-20","trol","3","101"],["2026-12-20","trol","3","104"],["2026-12-20","trol","3","108"],
+      ["2026-12-20","trol","3","205"],["2026-12-20","trol","3","203"],["2026-12-20","trol","2","201"],
+      ["2026-12-20","trol","2","202"],["2026-12-20","trol","2","204"],["2026-12-20","trol","8","111"],
+      ["2026-12-20","trol","8","217"],["2026-12-20","trol","8","218"],["2026-12-20","trol","14","103"],
+      ["2026-12-20","trol","14","106"],["2026-12-20","trol","14","208"],["2026-12-20","trol","14","116"],
+      ["2026-12-20","trol","14","211"],["2026-12-20","trol","9","106"],["2026-12-20","trol","9","127"],
+      ["2026-12-20","trol","25","123"],["2026-12-20","trol","25","213"]
+    ].map(([date,type,route,bort]) => ({ date, type, route, bort }));
 
     const I18N = {
       ua: {
-        defaultCityName: "Нове Данилове",
-        chooseAction: "Виберіть дію:",
-        dispatchFor: "Випуск на дату:",
-        showBtn: "Показати",
-        showLow: "показувати рідкісні виїзди",
-        byRouteTitle: "Машини, що працюють на маршруті:",
-        routeWord: "маршрут",
-        byVehicleTitle: "Маршрути, на яких працює машина:",
-        bortWord: "бортовий номер",
+        city: "Нове Данилове", chooseAction: "Виберіть дію:", dispatchFor: "Випуск на дату:", showBtn: "Показати",
+        showLow: "показувати рідкісні виїзди", byRouteTitle: "Машини, що працюють на маршруті:", routeWord: "маршрут",
+        byVehicleTitle: "Маршрути, на яких працює машина:", bortWord: "бортовий номер",
         types: { bus: "Автобус", trol: "Тролейбус", tram: "Трамвай" },
         view1Heading: (d) => `Випуск за <b>${d}</b>`,
-        view1Summary: (b, tr, tl) => `Автобусів: ${b}, трамваїв: ${tr}, тролейбусів: ${tl}`,
-        view2Heading: (t, r) => `Машини, що працюють на маршруті: ${t} ${r}`,
-        view3Heading: (t, b) => `Маршрути, на яких працює машина: ${t} ${b}`,
-        colRoute: "Маршрут",
-        colNumbers: "Бортові номери",
-        colCount: "Кількість",
-        colDate: "Дата",
-        colMachines: "Машини",
+        view1Summary: (b,tr,tl) => `Автобусів: ${b}, трамваїв: ${tr}, тролейбусів: ${tl}`,
+        view2Heading: (t,r) => `Машини, що працюють на маршруті: ${t} ${r}`,
+        view3Heading: (t,b) => `Маршрути, на яких працює машина: ${t} ${b}`,
+        colRoute: "Маршрут", colNumbers: "Бортові номери", colCount: "Кількість", colDate: "Дата", colMachines: "Машини",
         emptyResult: "Немає даних за вибраними параметрами.",
-        noCsvMsg: (city) => `Для міста «${city}» не вказано посилання на CSV.`,
-        months: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"],
-        monthsGen: ["січ.", "лют.", "бер.", "квіт.", "трав.", "черв.", "лип.", "серп.", "вер.", "жовт.", "лист.", "груд."],
-        weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"]
+        months: ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
+        monthsGen: ["січ.","лют.","бер.","квіт.","трав.","черв.","лип.","серп.","вер.","жовт.","лист.","груд."],
+        weekdays: ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"]
       },
       ru: {
-        defaultCityName: "Новое Данилово",
-        chooseAction: "Выберите действие:",
-        dispatchFor: "Выпуск на дату:",
-        showBtn: "Показать",
-        showLow: "показывать редкие выезды",
-        byRouteTitle: "Машины, работающие на маршруте:",
-        routeWord: "маршрут",
-        byVehicleTitle: "Маршруты, на которых работает машина:",
-        bortWord: "бортовой номер",
+        city: "Новое Данилово", chooseAction: "Выберите действие:", dispatchFor: "Выпуск на дату:", showBtn: "Показать",
+        showLow: "показывать редкие выезды", byRouteTitle: "Машины, работающие на маршруте:", routeWord: "маршрут",
+        byVehicleTitle: "Маршруты, на которых работает машина:", bortWord: "бортовой номер",
         types: { bus: "Автобус", trol: "Троллейбус", tram: "Трамвай" },
         view1Heading: (d) => `Выпуск за <b>${d}</b>`,
-        view1Summary: (b, tr, tl) => `Автобусов: ${b}, трамваев: ${tr}, троллейбусов: ${tl}`,
-        view2Heading: (t, r) => `Машины, работающие на маршруте: ${t} ${r}`,
-        view3Heading: (t, b) => `Маршруты, на которых работает машина: ${t} ${b}`,
-        colRoute: "Маршрут",
-        colNumbers: "Бортовые номера",
-        colCount: "Количество",
-        colDate: "Дата",
-        colMachines: "Машины",
+        view1Summary: (b,tr,tl) => `Автобусов: ${b}, трамваев: ${tr}, троллейбусов: ${tl}`,
+        view2Heading: (t,r) => `Машины, работающие на маршруте: ${t} ${r}`,
+        view3Heading: (t,b) => `Маршруты, на которых работает машина: ${t} ${b}`,
+        colRoute: "Маршрут", colNumbers: "Бортовые номера", colCount: "Количество", colDate: "Дата", colMachines: "Машины",
         emptyResult: "Нет данных по выбранным параметрам.",
-        noCsvMsg: (city) => `Для города «${city}» не указана ссылка на CSV.`,
-        months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
-        monthsGen: ["янв.", "фев.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сен.", "окт.", "ноя.", "дек."],
-        weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+        months: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+        monthsGen: ["янв.","фев.","мар.","апр.","мая","июн.","июл.","авг.","сен.","окт.","ноя.","дек."],
+        weekdays: ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]
       },
       en: {
-        defaultCityName: "Nove Danylovo",
-        chooseAction: "Choose action:",
-        dispatchFor: "Dispatch for date:",
-        showBtn: "Show",
-        showLow: "show rare trips",
-        byRouteTitle: "Vehicles operating on route:",
-        routeWord: "route",
-        byVehicleTitle: "Routes operated by vehicle:",
-        bortWord: "fleet number",
+        city: "Nove Danylovo", chooseAction: "Choose action:", dispatchFor: "Dispatch for date:", showBtn: "Show",
+        showLow: "show rare trips", byRouteTitle: "Vehicles operating on route:", routeWord: "route",
+        byVehicleTitle: "Routes operated by vehicle:", bortWord: "fleet number",
         types: { bus: "Bus", trol: "Trolleybus", tram: "Tram" },
         view1Heading: (d) => `Dispatch for <b>${d}</b>`,
-        view1Summary: (b, tr, tl) => `Buses: ${b}, trams: ${tr}, trolleybuses: ${tl}`,
-        view2Heading: (t, r) => `Vehicles on route: ${t} ${r}`,
-        view3Heading: (t, b) => `Routes for vehicle: ${t} ${b}`,
-        colRoute: "Route",
-        colNumbers: "Fleet numbers",
-        colCount: "Count",
-        colDate: "Date",
-        colMachines: "Vehicles",
+        view1Summary: (b,tr,tl) => `Buses: ${b}, trams: ${tr}, trolleybuses: ${tl}`,
+        view2Heading: (t,r) => `Vehicles on route: ${t} ${r}`,
+        view3Heading: (t,b) => `Routes for vehicle: ${t} ${b}`,
+        colRoute: "Route", colNumbers: "Fleet numbers", colCount: "Count", colDate: "Date", colMachines: "Vehicles",
         emptyResult: "No data for the selected criteria.",
-        noCsvMsg: (city) => `No CSV link configured for "${city}".`,
-        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-        monthsGen: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-        weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+        monthsGen: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        weekdays: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
       }
     };
 
-    function createDefaultCities() {
-      return [
-        {
-          id: DEFAULT_CITY_ID,
-          name: "",
-          csvUrl: "https://docs.google.com/spreadsheets/d/1_95dszXCfeTxR8ntLd1lZKpZ9paHiPuarF_cuNvR5_0/gviz/tq?tqx=out:csv",
-          isDefault: true
-        }
-      ];
-    }
-
-    function safeGetStorage(key) {
-      try { return localStorage.getItem(key); } catch (_) { return null; }
-    }
-
-    function safeSetStorage(key, val) {
-      try { localStorage.setItem(key, val); } catch (_) {}
-    }
+    function safeGet(k){ try { return localStorage.getItem(k); } catch(_){ return null; } }
+    function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(_){ } }
 
     const state = {
-      lang: safeGetStorage(STORAGE_LANG_KEY) || "ua",
-      cities: createDefaultCities(),
-      activeCityId: safeGetStorage(STORAGE_ACTIVE_CITY_KEY) || DEFAULT_CITY_ID,
-      cityRecords: {},
+      lang: safeGet(STORAGE_LANG_KEY) || "ua",
+      activeCityId: safeGet(STORAGE_ACTIVE_CITY_KEY) || DEFAULT_CITY_ID,
+      records: FALLBACK_ROWS.slice(),
       lastView: null
     };
 
-    function saveCities() {
-      safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
-    }
-
-    function t() {
-      return I18N[state.lang] || I18N.ua;
-    }
-
-    function getCityDisplayName(city) {
-      if (city.name && city.name.trim()) return city.name.trim();
-      return t().defaultCityName;
-    }
-
-    function getActiveCity() {
-      let city = state.cities.find((c) => c.id === state.activeCityId);
-      if (!city) {
-        city = state.cities[0];
-        state.activeCityId = city.id;
-      }
-      return city;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
-    }
-
-    function formatDisplayDate(iso) {
-      const parts = String(iso || "").split("-");
-      if (parts.length !== 3) return iso;
-      return `${parts[2]}.${parts[1]}.${parts[0]}`;
-    }
-
-    function normalizeDate(raw) {
-      const s = String(raw || "").trim();
+    const t = () => I18N[state.lang] || I18N.ua;
+    const esc = (s) => String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+    const fmtDate = (iso) => { const p = String(iso||"").split("-"); return p.length===3 ? `${p[2]}.${p[1]}.${p[0]}` : iso; };
+    const normDate = (raw) => {
+      const s = String(raw||"").trim();
       const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
       const dmy = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
-      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
-      return s.slice(0, 10);
-    }
-
-    function normalizeType(raw) {
-      const s = String(raw || "").toLowerCase().trim();
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2,"0")}-${dmy[1].padStart(2,"0")}`;
+      return s.slice(0,10);
+    };
+    const normType = (raw) => {
+      const s = String(raw||"").toLowerCase().trim();
       if (s.includes("трол") || s.includes("trol")) return "trol";
       if (s.includes("трам") || s.includes("tram")) return "tram";
       return "bus";
-    }
-
-    function getScoped() {
-      const city = getActiveCity();
-      if (state.cityRecords[city.id]) return state.cityRecords[city.id];
-      if (city.isDefault && !city.csvUrl) return DEMO_DATA;
-      return [];
-    }
+    };
 
     function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let cell = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') {
-          cell += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) {
-          row.push(cell.trim());
-          cell = "";
-        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (cell.length > 0 || row.length > 0) {
-            row.push(cell.trim());
-            rows.push(row);
-            row = [];
-            cell = "";
-          }
-          if (ch === "\r" && next === "\n") i++;
-        } else {
-          cell += ch;
-        }
+      const clean = String(text||"").replace(/^\uFEFF/,"");
+      const rows = []; let row = []; let cell = ""; let q = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], nx = clean[i+1];
+        if (ch === '"' && q && nx === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = !q;
+        else if (ch === "," && !q) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !q) {
+          if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+          if (ch === "\r" && nx === "\n") i++;
+        } else cell += ch;
       }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell.trim());
-        rows.push(row);
-      }
-      if (!rows.length) return [];
-
-      const first = (rows[0][0] || "").toLowerCase();
-      const start = first.includes("date") || first.includes("дата") ? 1 : 0;
-
+      if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
       return rows
-        .slice(start)
-        .filter((c) => c.length >= 4 && c[0] && c[2] && c[3])
-        .map((c) => ({
-          date: normalizeDate(c[0]),
-          type: normalizeType(c[1]),
-          route: String(c[2]).trim(),
-          bort: String(c[3]).trim()
-        }));
+        .filter((c) => c.length >= 4 && c[0] && c[2] && c[3] && !/^(date|дата)$/i.test(c[0]))
+        .map((c) => ({ date: normDate(c[0]), type: normType(c[1]), route: String(c[2]).trim(), bort: String(c[3]).trim() }));
     }
 
-    function renderCityBar() {
-      const active = getActiveCity();
-      document.getElementById("cityLinks").innerHTML = state.cities.map((city, i) => {
-        const sep = i < state.cities.length - 1 ? `<span class="city-sep">·</span>` : "";
-        const label = getCityDisplayName(city);
-        return active.id === city.id
-          ? `<a class="active-city" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`
-          : `<a href="#${escapeHtml(city.id)}" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`;
-      }).join("");
-    }
-
-    function fillTypeSelect(id) {
-      const sel = document.getElementById(id);
-      const prev = sel.value || "bus";
-      const dict = t();
-      sel.innerHTML = `
-        <option value="bus">${escapeHtml(dict.types.bus)}</option>
-        <option value="trol">${escapeHtml(dict.types.trol)}</option>
-        <option value="tram">${escapeHtml(dict.types.tram)}</option>
-      `;
+    function fillSelect(id) {
+      const sel = document.getElementById(id), prev = sel.value || "bus", d = t();
+      sel.innerHTML = `<option value="bus">${esc(d.types.bus)}</option><option value="trol">${esc(d.types.trol)}</option><option value="tram">${esc(d.types.tram)}</option>`;
       sel.value = prev;
     }
 
     function applyLanguage() {
-      const dict = t();
+      const d = t();
       document.documentElement.lang = state.lang;
-
-      document.querySelectorAll(".lang-switcher a").forEach((a) => {
-        a.classList.toggle("active-lang", a.dataset.lang === state.lang);
-      });
-
-      document.getElementById("chooseActionTitle").textContent = dict.chooseAction;
-      document.getElementById("labelDispatchFor").textContent = dict.dispatchFor;
-      document.getElementById("btnShowDate").textContent = dict.showBtn;
-      document.getElementById("labelShowLow").textContent = dict.showLow;
-      document.getElementById("labelByRouteTitle").textContent = dict.byRouteTitle;
-      document.getElementById("labelRouteWord").textContent = dict.routeWord;
-      document.getElementById("btnShowRoute").textContent = dict.showBtn;
-      document.getElementById("labelByVehicleTitle").textContent = dict.byVehicleTitle;
-      document.getElementById("labelBortWord").textContent = dict.bortWord;
-      document.getElementById("btnShowVehicle").textContent = dict.showBtn;
-      fillTypeSelect("routeTypeSelect");
-      fillTypeSelect("bortTypeSelect");
-      renderCityBar();
+      document.querySelectorAll(".lang-switcher a").forEach((a) => a.classList.toggle("active-lang", a.dataset.lang === state.lang));
+      document.getElementById("cityLinks").innerHTML = `<a class="active-city">${esc(d.city)}</a>`;
+      document.getElementById("chooseActionTitle").textContent = d.chooseAction;
+      document.getElementById("labelDispatchFor").textContent = d.dispatchFor;
+      document.getElementById("btnShowDate").textContent = d.showBtn;
+      document.getElementById("labelShowLow").textContent = d.showLow;
+      document.getElementById("labelByRouteTitle").textContent = d.byRouteTitle;
+      document.getElementById("labelRouteWord").textContent = d.routeWord;
+      document.getElementById("btnShowRoute").textContent = d.showBtn;
+      document.getElementById("labelByVehicleTitle").textContent = d.byVehicleTitle;
+      document.getElementById("labelBortWord").textContent = d.bortWord;
+      document.getElementById("btnShowVehicle").textContent = d.showBtn;
+      fillSelect("routeTypeSelect"); fillSelect("bortTypeSelect");
       if (state.lastView) renderView(state.lastView);
     }
 
     function renderView(view) {
       state.lastView = view;
-      const box = document.getElementById("resultContainer");
-      const dict = t();
-      const activeCity = getActiveCity();
-      const scoped = getScoped();
+      const box = document.getElementById("resultContainer"), d = t(), src = state.records;
       box.classList.remove("hidden");
 
-      if (scoped.length === 0 && !activeCity.csvUrl) {
-        box.innerHTML = `<div class="empty-msg">${escapeHtml(dict.noCsvMsg(getCityDisplayName(activeCity)))}</div>`;
-        return;
-      }
-
       if (view.mode === "date") {
-        const { date, includeLow } = view;
-        const countsAll = {};
-        scoped.forEach((r) => {
-          const k = r.type + "|" + r.bort;
-          countsAll[k] = (countsAll[k] || 0) + 1;
+        const counts = {};
+        src.forEach((r) => { const k = r.type+"|"+r.bort; counts[k] = (counts[k]||0)+1; });
+        let rows = src.filter((r) => r.date === view.date);
+        if (!view.includeLow) rows = rows.filter((r) => (counts[r.type+"|"+r.bort]||0) >= 2);
+        const bus = new Set(), tram = new Set(), trol = new Set(), map = {};
+        rows.forEach((r) => {
+          if (r.type === "bus") bus.add(r.bort);
+          if (r.type === "tram") tram.add(r.bort);
+          if (r.type === "trol") trol.add(r.bort);
+          const k = r.type+"|"+r.route;
+          if (!map[k]) map[k] = { type: r.type, route: r.route, borts: new Set() };
+          map[k].borts.add(r.bort);
         });
-
-        let dayRows = scoped.filter((r) => r.date === date);
-        if (!includeLow) {
-          dayRows = dayRows.filter((r) => (countsAll[r.type + "|" + r.bort] || 0) >= 2);
-        }
-
-        const busSet = new Set();
-        const tramSet = new Set();
-        const trolSet = new Set();
-        const routeMap = {};
-
-        dayRows.forEach((r) => {
-          if (r.type === "bus") busSet.add(r.bort);
-          if (r.type === "tram") tramSet.add(r.bort);
-          if (r.type === "trol") trolSet.add(r.bort);
-
-          const key = r.type + "|" + r.route;
-          if (!routeMap[key]) routeMap[key] = { type: r.type, route: r.route, borts: new Set() };
-          routeMap[key].borts.add(r.bort);
-        });
-
-        const groups = Object.values(routeMap).sort((a, b) =>
-          a.route.localeCompare(b.route, undefined, { numeric: true })
-        );
-
-        let html = `
-          <div class="result-heading">${dict.view1Heading(formatDisplayDate(date))}</div>
-          <div class="result-summary">${escapeHtml(dict.view1Summary(busSet.size, tramSet.size, trolSet.size))}</div>
-        `;
-
-        if (!groups.length) {
-          box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
-          return;
-        }
-
-        html += `
-          <table class="kstat-table">
-            <thead>
-              <tr>
-                <th style="width:120px;">${escapeHtml(dict.colRoute)}</th>
-                <th>${escapeHtml(dict.colNumbers)}</th>
-                <th style="width:90px;">${escapeHtml(dict.colCount)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${groups.map((g) => {
-                const sortedBorts = Array.from(g.borts).sort((a, b) =>
-                  a.localeCompare(b, undefined, { numeric: true })
-                );
-                const bortLinks = sortedBorts
-                  .map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${g.type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`)
-                  .join(" ");
-                return `
-                  <tr>
-                    <td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${escapeHtml(g.route)}">${escapeHtml(g.route)}</a></td>
-                    <td>${bortLinks}</td>
-                    <td class="num-col">${sortedBorts.length}</td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        `;
+        const groups = Object.values(map).sort((a,b) => a.route.localeCompare(b.route, undefined, { numeric: true }));
+        let html = `<div class="result-heading">${d.view1Heading(fmtDate(view.date))}</div><div class="result-summary">${esc(d.view1Summary(bus.size, tram.size, trol.size))}</div>`;
+        if (!groups.length) { box.innerHTML = html + `<div class="empty-msg">${esc(d.emptyResult)}</div>`; return; }
+        html += `<table class="kstat-table"><thead><tr><th style="width:120px;">${esc(d.colRoute)}</th><th>${esc(d.colNumbers)}</th><th style="width:90px;">${esc(d.colCount)}</th></tr></thead><tbody>` +
+          groups.map((g) => {
+            const borts = Array.from(g.borts).sort((a,b) => a.localeCompare(b, undefined, { numeric: true }));
+            const links = borts.map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${g.type}" data-bort="${esc(b)}">${esc(b)}</a>`).join(" ");
+            return `<tr><td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${esc(g.route)}">${esc(g.route)}</a></td><td>${links}</td><td class="num-col">${borts.length}</td></tr>`;
+          }).join("") + `</tbody></table>`;
         box.innerHTML = html;
         return;
       }
 
       if (view.mode === "route") {
-        const { type, route } = view;
-        const rows = scoped.filter((r) => r.type === type && r.route.toLowerCase() === route.toLowerCase());
+        const rows = src.filter((r) => r.type === view.type && r.route.toLowerCase() === view.route.toLowerCase());
         const byDate = {};
-
-        rows.forEach((r) => {
-          if (!byDate[r.date]) byDate[r.date] = new Set();
-          byDate[r.date].add(r.bort);
-        });
-
+        rows.forEach((r) => { (byDate[r.date] ||= new Set()).add(r.bort); });
         const dates = Object.keys(byDate).sort().reverse();
-        let html = `<div class="result-heading">${escapeHtml(dict.view2Heading(dict.types[type] || type, route))}</div>`;
-
-        if (!dates.length) {
-          box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
-          return;
-        }
-
-        html += `
-          <table class="kstat-table">
-            <thead>
-              <tr>
-                <th style="width:120px;">${escapeHtml(dict.colDate)}</th>
-                <th>${escapeHtml(dict.colMachines)}</th>
-                <th style="width:90px;">${escapeHtml(dict.colCount)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${dates.map((d) => {
-                const sortedBorts = Array.from(byDate[d]).sort((a, b) =>
-                  a.localeCompare(b, undefined, { numeric: true })
-                );
-                const bortLinks = sortedBorts
-                  .map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`)
-                  .join(" ");
-                return `
-                  <tr>
-                    <td><a class="date-link" href="#date" data-action="date" data-date="${escapeHtml(d)}">${escapeHtml(d)}</a></td>
-                    <td>${bortLinks}</td>
-                    <td class="num-col">${sortedBorts.length}</td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        `;
+        let html = `<div class="result-heading">${esc(d.view2Heading(d.types[view.type]||view.type, view.route))}</div>`;
+        if (!dates.length) { box.innerHTML = html + `<div class="empty-msg">${esc(d.emptyResult)}</div>`; return; }
+        html += `<table class="kstat-table"><thead><tr><th style="width:120px;">${esc(d.colDate)}</th><th>${esc(d.colMachines)}</th><th style="width:90px;">${esc(d.colCount)}</th></tr></thead><tbody>` +
+          dates.map((dt) => {
+            const borts = Array.from(byDate[dt]).sort((a,b) => a.localeCompare(b, undefined, { numeric: true }));
+            const links = borts.map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${view.type}" data-bort="${esc(b)}">${esc(b)}</a>`).join(" ");
+            return `<tr><td><a class="date-link" href="#date" data-action="date" data-date="${esc(dt)}">${esc(dt)}</a></td><td>${links}</td><td class="num-col">${borts.length}</td></tr>`;
+          }).join("") + `</tbody></table>`;
         box.innerHTML = html;
         return;
       }
 
       if (view.mode === "bort") {
         const { type, bort, year, month } = view;
-        const rows = scoped.filter((r) => r.type === type && r.bort.toLowerCase() === bort.toLowerCase());
+        const rows = src.filter((r) => r.type === type && r.bort.toLowerCase() === bort.toLowerCase());
         const byDay = {};
-
         rows.forEach((r) => {
           const p = r.date.split("-");
-          if (p.length !== 3) return;
-          if (Number(p[0]) === year && Number(p[1]) - 1 === month) {
-            const d = Number(p[2]);
-            if (!byDay[d]) byDay[d] = [];
-            if (!byDay[d].includes(r.route)) byDay[d].push(r.route);
+          if (p.length === 3 && Number(p[0]) === year && Number(p[1]) - 1 === month) {
+            const day = Number(p[2]);
+            (byDay[day] ||= []);
+            if (!byDay[day].includes(r.route)) byDay[day].push(r.route);
           }
         });
-
-        const firstDay = new Date(year, month, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7;
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const todayParts = TODAY_ISO.split("-").map(Number);
-        const isCurrentMonth = todayParts[0] === year && todayParts[1] - 1 === month;
-
-        let weeksHtml = "";
-        let day = 1;
-        let weekIdx = 0;
-
-        while (day <= daysInMonth) {
-          const altClass = weekIdx % 2 === 0 ? ' class="cal-week-alt"' : "";
+        const offset = (new Date(year, month, 1).getDay() + 6) % 7;
+        const total = new Date(year, month + 1, 0).getDate();
+        const tp = TODAY_ISO.split("-").map(Number);
+        const isCurr = tp[0] === year && tp[1] - 1 === month;
+        let weeks = "", day = 1, w = 0;
+        while (day <= total) {
           let cells = "";
-          for (let col = 0; col < 7; col++) {
-            if ((weekIdx === 0 && col < startOffset) || day > daysInMonth) {
-              cells += `<td class="cal-empty"></td>`;
-            } else {
-              const isToday = isCurrentMonth && day === todayParts[2];
-              const dayLabel = day === 1 || day === daysInMonth
-                ? `${day} ${dict.monthsGen[month]}`
-                : String(day);
-              const routesText = byDay[day] ? byDay[day].join(", ") : "-";
-              cells += `
-                <td${isToday ? ' class="cal-today"' : ""}>
-                  <div class="cal-day-num">${escapeHtml(dayLabel)}</div>
-                  <div class="cal-routes">${escapeHtml(routesText)}</div>
-                </td>
-              `;
+          for (let c = 0; c < 7; c++) {
+            if ((w === 0 && c < offset) || day > total) cells += `<td class="cal-empty"></td>`;
+            else {
+              const today = isCurr && day === tp[2];
+              const lbl = (day === 1 || day === total) ? `${day} ${d.monthsGen[month]}` : String(day);
+              cells += `<td${today ? ' class="cal-today"' : ""}><div class="cal-day-num">${esc(lbl)}</div><div class="cal-routes">${esc(byDay[day] ? byDay[day].join(", ") : "-")}</div></td>`;
               day++;
             }
           }
-          weeksHtml += `<tr${altClass}>${cells}</tr>`;
-          weekIdx++;
+          weeks += `<tr${w % 2 === 0 ? ' class="cal-week-alt"' : ""}>${cells}</tr>`;
+          w++;
         }
-
-        box.innerHTML = `
-          <div class="result-heading">${escapeHtml(dict.view3Heading(dict.types[type] || type, bort))}</div>
-          <div class="cal-header">
-            <button type="button" id="calPrev"><</button>
-            <h2 class="cal-month-title">${escapeHtml(dict.months[month])} ${year}</h2>
-            <button type="button" id="calNext">></button>
-          </div>
-          <table class="cal-table">
-            <thead>
-              <tr>${dict.weekdays.map((w) => `<th>${escapeHtml(w)}</th>`).join("")}</tr>
-            </thead>
-            <tbody>${weeksHtml}</tbody>
-          </table>
-        `;
-
-        document.getElementById("calPrev").addEventListener("click", () => {
-          const prevDate = new Date(year, month - 1, 1);
-          renderView({ mode: "bort", type, bort, year: prevDate.getFullYear(), month: prevDate.getMonth() });
-        });
-        document.getElementById("calNext").addEventListener("click", () => {
-          const nextDate = new Date(year, month + 1, 1);
-          renderView({ mode: "bort", type, bort, year: nextDate.getFullYear(), month: nextDate.getMonth() });
-        });
+        box.innerHTML = `<div class="result-heading">${esc(d.view3Heading(d.types[type]||type, bort))}</div>` +
+          `<div class="cal-header"><button type="button" id="calPrev"><</button><h2 class="cal-month-title">${esc(d.months[month])} ${year}</h2><button type="button" id="calNext">></button></div>` +
+          `<table class="cal-table"><thead><tr>${d.weekdays.map((wd) => `<th>${esc(wd)}</th>`).join("")}</tr></thead><tbody>${weeks}</tbody></table>`;
+        document.getElementById("calPrev").onclick = () => { const p = new Date(year, month - 1, 1); renderView({ mode: "bort", type, bort, year: p.getFullYear(), month: p.getMonth() }); };
+        document.getElementById("calNext").onclick = () => { const n = new Date(year, month + 1, 1); renderView({ mode: "bort", type, bort, year: n.getFullYear(), month: n.getMonth() }); };
       }
     }
 
-    async function loadCityCsv(city, silent = false) {
-      if (!city || !city.csvUrl) return;
-      try {
-        const res = await fetch(city.csvUrl, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const parsed = parseCSV(await res.text());
-        if (!parsed.length) throw new Error("Empty CSV");
-        state.cityRecords[city.id] = parsed;
-        if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
-      } catch (err) {
-        if (!silent) console.error("CSV load error:", err);
-      }
-    }
-
-    document.querySelectorAll(".lang-switcher a").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        state.lang = a.dataset.lang;
-        try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_) {}
-        applyLanguage();
-      });
-    });
-
-    document.getElementById("cityLinks").addEventListener("click", (e) => {
-      const link = e.target.closest("[data-city-id]");
-      if (!link) return;
-      e.preventDefault();
-      state.activeCityId = link.dataset.cityId;
-      saveCities();
-      renderCityBar();
-      const active = getActiveCity();
-      if (active.csvUrl && !state.cityRecords[active.id]) {
-        loadCityCsv(active, true);
-      }
-      if (state.lastView) renderView(state.lastView);
-    });
-
+    document.querySelectorAll(".lang-switcher a").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault(); state.lang = a.dataset.lang; safeSet(STORAGE_LANG_KEY, state.lang); applyLanguage();
+    }));
     document.getElementById("formByDate").addEventListener("submit", (e) => {
       e.preventDefault();
-      const date = document.getElementById("dateInput").value || TODAY_ISO;
-      const includeLow = document.getElementById("includeLowCheck").checked;
-      renderView({ mode: "date", date, includeLow });
+      renderView({ mode: "date", date: document.getElementById("dateInput").value || TODAY_ISO, includeLow: document.getElementById("includeLowCheck").checked });
     });
-
     document.getElementById("formByRoute").addEventListener("submit", (e) => {
       e.preventDefault();
-      const type = document.getElementById("routeTypeSelect").value;
       const route = document.getElementById("routeInput").value.trim();
-      if (!route) return;
-      renderView({ mode: "route", type, route });
+      if (route) renderView({ mode: "route", type: document.getElementById("routeTypeSelect").value, route });
     });
-
     document.getElementById("formByVehicle").addEventListener("submit", (e) => {
       e.preventDefault();
-      const type = document.getElementById("bortTypeSelect").value;
       const bort = document.getElementById("bortInput").value.trim();
-      if (!bort) return;
-      const [y, m] = TODAY_ISO.split("-").map(Number);
-      renderView({ mode: "bort", type, bort, year: y, month: m - 1 });
+      if (bort) { const [y,m] = TODAY_ISO.split("-").map(Number); renderView({ mode: "bort", type: document.getElementById("bortTypeSelect").value, bort, year: y, month: m - 1 }); }
     });
-
     document.getElementById("resultContainer").addEventListener("click", (e) => {
       const link = e.target.closest("[data-action]");
       if (!link) return;
       e.preventDefault();
-
-      const action = link.dataset.action;
-      if (action === "date") {
-        const date = link.dataset.date;
-        document.getElementById("dateInput").value = date;
-        const includeLow = document.getElementById("includeLowCheck").checked;
-        renderView({ mode: "date", date, includeLow });
-      } else if (action === "route") {
-        const type = link.dataset.type;
-        const route = link.dataset.route;
-        document.getElementById("routeTypeSelect").value = type;
-        document.getElementById("routeInput").value = route;
-        renderView({ mode: "route", type, route });
-      } else if (action === "bort") {
-        const type = link.dataset.type;
-        const bort = link.dataset.bort;
-        document.getElementById("bortTypeSelect").value = type;
-        document.getElementById("bortInput").value = bort;
-        const [y, m] = TODAY_ISO.split("-").map(Number);
-        renderView({ mode: "bort", type, bort, year: y, month: m - 1 });
-      }
+      const act = link.dataset.action;
+      if (act === "date") { document.getElementById("dateInput").value = link.dataset.date; renderView({ mode: "date", date: link.dataset.date, includeLow: document.getElementById("includeLowCheck").checked }); }
+      else if (act === "route") { document.getElementById("routeTypeSelect").value = link.dataset.type; document.getElementById("routeInput").value = link.dataset.route; renderView({ mode: "route", type: link.dataset.type, route: link.dataset.route }); }
+      else if (act === "bort") { document.getElementById("bortTypeSelect").value = link.dataset.type; document.getElementById("bortInput").value = link.dataset.bort; const [y,m] = TODAY_ISO.split("-").map(Number); renderView({ mode: "bort", type: link.dataset.type, bort: link.dataset.bort, year: y, month: m - 1 }); }
     });
 
     applyLanguage();
-    const activeCity = getActiveCity();
-    if (activeCity.csvUrl) {
-      loadCityCsv(activeCity, true);
-    }
+    renderView({ mode: "date", date: TODAY_ISO, includeLow: true });
+
+    fetch(CSV_URL, { cache: "no-store" })
+      .then((r) => r.ok ? r.text() : Promise.reject(r.status))
+      .then((txt) => {
+        const parsed = parseCSV(txt);
+        if (parsed.some((x) => x.type === "bus")) {
+          state.records = parsed;
+          if (state.lastView) renderView(state.lastView);
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
