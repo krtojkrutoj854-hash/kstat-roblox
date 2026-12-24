@@ -13,8 +13,17 @@
       margin: 10px 12px;
       line-height: 1.4;
     }
-    a { color: #0000ee; text-decoration: underline; cursor: pointer; }
-    a:visited { color: #551a8b; }
+
+    a {
+      color: #0000ee;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    a:visited {
+      color: #551a8b;
+    }
+
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -24,21 +33,59 @@
       font-size: 12px;
       margin-bottom: 6px;
     }
-    .city-links a.active-city,
+
+    .city-links a.active-city {
+      font-weight: bold;
+      color: #000000;
+      text-decoration: none;
+      cursor: default;
+    }
+
+    .city-sep {
+      margin: 0 5px;
+      color: #666666;
+    }
+
+    .lang-switcher {
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
     .lang-switcher a.active-lang {
       font-weight: bold;
       color: #000000;
       text-decoration: none;
       cursor: default;
     }
-    .city-sep { margin: 0 5px; color: #666666; }
-    .lang-switcher { white-space: nowrap; font-size: 12px; }
-    hr { border: 0; border-top: 1px solid #999999; margin: 6px 0 10px 0; }
-    .action-block { margin-bottom: 12px; }
-    .action-title { font-weight: bold; margin-bottom: 6px; }
-    .form-row { margin-bottom: 10px; }
-    .form-label { display: block; margin-bottom: 2px; }
-    input[type="text"], input[type="date"], select {
+
+    hr {
+      border: 0;
+      border-top: 1px solid #999999;
+      margin: 6px 0 10px 0;
+    }
+
+    .action-block {
+      margin-bottom: 12px;
+    }
+
+    .action-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="url"],
+    select {
       font-family: Arial, Helvetica, sans-serif;
       font-size: 12px;
       padding: 2px 4px;
@@ -46,6 +93,7 @@
       background-color: #ffffff;
       color: #000000;
     }
+
     button {
       font-family: Arial, Helvetica, sans-serif;
       font-size: 12px;
@@ -55,10 +103,25 @@
       color: #000000;
       cursor: pointer;
     }
-    button:hover { background-color: #e2e2e2; }
-    .hidden { display: none !important; }
-    .result-heading { margin: 4px 0 2px 0; font-size: 13px; }
-    .result-summary { margin: 0 0 6px 0; font-size: 12px; }
+
+    button:hover {
+      background-color: #e2e2e2;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .result-heading {
+      margin: 4px 0 2px 0;
+      font-size: 13px;
+    }
+
+    .result-summary {
+      margin: 0 0 6px 0;
+      font-size: 12px;
+    }
+
     .kstat-table {
       border-collapse: collapse;
       width: 100%;
@@ -66,6 +129,7 @@
       margin-top: 4px;
       font-size: 13px;
     }
+
     .kstat-table th {
       background-color: #777777;
       color: #ffffff;
@@ -74,25 +138,55 @@
       padding: 3px 6px;
       border: 1px solid #555555;
     }
+
     .kstat-table td {
       padding: 2px 6px;
       border: 1px solid #333333;
       vertical-align: top;
     }
-    .kstat-table td.num-col { text-align: left; white-space: nowrap; }
+
+    .kstat-table td.num-col {
+      text-align: left;
+      white-space: nowrap;
+    }
+
     .bort-link {
       display: inline-block;
       margin-right: 6px;
       color: #000000;
       text-decoration: none;
     }
-    .bort-link:hover, .route-link:hover, .date-link:hover {
+
+    .bort-link:hover {
       color: #0000ee;
       text-decoration: underline;
     }
-    .route-link, .date-link { color: #000000; text-decoration: none; }
-    .cal-header { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px 0; }
-    .cal-month-title { font-size: 18px; font-weight: bold; margin: 0; }
+
+    .route-link,
+    .date-link {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .route-link:hover,
+    .date-link:hover {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 8px 0;
+    }
+
+    .cal-month-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+    }
+
     .cal-table {
       border-collapse: collapse;
       width: 100%;
@@ -100,6 +194,7 @@
       table-layout: fixed;
       border-top: 1px solid #cccccc;
     }
+
     .cal-table th {
       padding: 6px 4px;
       font-weight: normal;
@@ -107,6 +202,7 @@
       border-bottom: 1px solid #cccccc;
       font-size: 13px;
     }
+
     .cal-table td {
       height: 54px;
       vertical-align: top;
@@ -115,11 +211,33 @@
       font-size: 12px;
       background-color: #ffffff;
     }
-    .cal-table tr.cal-week-alt td { background-color: #fffbe6; }
-    .cal-table td.cal-empty { background-color: #f4f4f4; }
-    .cal-table td.cal-today { border: 2px solid #5c9ded; }
-    .cal-day-num { font-size: 11px; color: #888888; text-align: left; }
-    .cal-routes { margin-top: 6px; text-align: center; font-weight: bold; font-size: 13px; }
+
+    .cal-table tr.cal-week-alt td {
+      background-color: #fffbe6;
+    }
+
+    .cal-table td.cal-empty {
+      background-color: #f4f4f4;
+    }
+
+    .cal-table td.cal-today {
+      border: 2px solid #5c9ded;
+    }
+
+    .cal-day-num {
+      font-size: 11px;
+      color: #888888;
+      text-align: left;
+    }
+
+    .cal-routes {
+      margin-top: 6px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+      color: #000000;
+    }
+
     .empty-msg {
       padding: 8px;
       border: 1px solid #cccccc;
@@ -127,11 +245,81 @@
       margin-top: 6px;
       max-width: 900px;
     }
-    .settings-error { color: #990000; }
-    .footer { font-size: 12px; color: #333333; }
+
+    .settings-panel {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #999999;
+      background-color: #f7f7f7;
+      max-width: 760px;
+      font-size: 12px;
+    }
+
+    .settings-status {
+      margin-top: 6px;
+      color: #006600;
+    }
+
+    .settings-error {
+      color: #990000;
+    }
+
+    .city-manage-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 6px 0 8px 0;
+      font-size: 12px;
+      background-color: #ffffff;
+    }
+
+    .city-manage-table th {
+      background-color: #777777;
+      color: #ffffff;
+      font-weight: bold;
+      text-align: left;
+      padding: 3px 6px;
+      border: 1px solid #555555;
+    }
+
+    .city-manage-table td {
+      padding: 3px 6px;
+      border: 1px solid #999999;
+      vertical-align: middle;
+      word-break: break-all;
+    }
+
+    .city-add-box {
+      border-top: 1px solid #cccccc;
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    .city-add-box label {
+      display: block;
+      margin-bottom: 2px;
+      font-weight: bold;
+    }
+
+    .city-add-box input[type="text"],
+    .city-add-box input[type="url"] {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 2px 0 6px 0;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: #333333;
+    }
+
     @media (max-width: 600px) {
-      .cal-table td { height: 46px; padding: 2px; }
-      .cal-routes { font-size: 11px; }
+      .cal-table td {
+        height: 46px;
+        padding: 2px;
+      }
+      .cal-routes {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
@@ -189,17 +377,12 @@
 
   <script>
     const STORAGE_LANG_KEY = "kstat_lang";
+    const STORAGE_CITIES_KEY = "kstat_cities";
     const STORAGE_ACTIVE_CITY_KEY = "kstat_active_city";
     const DEFAULT_CITY_ID = "default-city";
     const TODAY_ISO = "2026-12-20";
 
-    const CITIES = [
-      {
-        id: DEFAULT_CITY_ID,
-        name: "",
-        csvUrl: "https://docs.google.com/spreadsheets/d/1_95dszXCfeTxR8ntLd1lZKpZ9paHiPuarF_cuNvR5_0/gviz/tq?tqx=out:csv"
-      }
-    ];
+    const DEMO_DATA = [];
 
     const I18N = {
       ua: {
@@ -222,9 +405,8 @@
         colCount: "Кількість",
         colDate: "Дата",
         colMachines: "Машини",
-        loading: "Завантаження даних...",
         emptyResult: "Немає даних за вибраними параметрами.",
-        loadError: (msg) => `Помилка завантаження CSV: ${msg}`,
+        noCsvMsg: (city) => `Для міста «${city}» не вказано посилання на CSV.`,
         months: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"],
         monthsGen: ["січ.", "лют.", "бер.", "квіт.", "трав.", "черв.", "лип.", "серп.", "вер.", "жовт.", "лист.", "груд."],
         weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"]
@@ -249,9 +431,8 @@
         colCount: "Количество",
         colDate: "Дата",
         colMachines: "Машины",
-        loading: "Загрузка данных...",
         emptyResult: "Нет данных по выбранным параметрам.",
-        loadError: (msg) => `Ошибка загрузки CSV: ${msg}`,
+        noCsvMsg: (city) => `Для города «${city}» не указана ссылка на CSV.`,
         months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
         monthsGen: ["янв.", "фев.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сен.", "окт.", "ноя.", "дек."],
         weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
@@ -276,42 +457,78 @@
         colCount: "Count",
         colDate: "Date",
         colMachines: "Vehicles",
-        loading: "Loading data...",
         emptyResult: "No data for the selected criteria.",
-        loadError: (msg) => `CSV load error: ${msg}`,
+        noCsvMsg: (city) => `No CSV link configured for "${city}".`,
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         monthsGen: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
       }
     };
 
-    function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+    function createDefaultCities() {
+      return [
+        {
+          id: DEFAULT_CITY_ID,
+          name: "",
+          csvUrl: "https://docs.google.com/spreadsheets/d/1_95dszXCfeTxR8ntLd1lZKpZ9paHiPuarF_cuNvR5_0/gviz/tq?tqx=out:csv",
+          isDefault: true
+        }
+      ];
+    }
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (_) {}
+    }
 
     const state = {
-      lang: safeGet(STORAGE_LANG_KEY) || "ua",
-      activeCityId: safeGet(STORAGE_ACTIVE_CITY_KEY) || DEFAULT_CITY_ID,
+      lang: safeGetStorage(STORAGE_LANG_KEY) || "ua",
+      cities: createDefaultCities(),
+      activeCityId: safeGetStorage(STORAGE_ACTIVE_CITY_KEY) || DEFAULT_CITY_ID,
       cityRecords: {},
-      cityErrors: {},
-      cityLoading: {},
       lastView: null
     };
 
-    function t() { return I18N[state.lang] || I18N.ua; }
+    function saveCities() {
+      safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
+    }
+
+    function t() {
+      return I18N[state.lang] || I18N.ua;
+    }
+
+    function getCityDisplayName(city) {
+      if (city.name && city.name.trim()) return city.name.trim();
+      return t().defaultCityName;
+    }
+
     function getActiveCity() {
-      return CITIES.find((c) => c.id === state.activeCityId) || CITIES[0];
+      let city = state.cities.find((c) => c.id === state.activeCityId);
+      if (!city) {
+        city = state.cities[0];
+        state.activeCityId = city.id;
+      }
+      return city;
     }
-    function getCityName(city) {
-      return city.name && city.name.trim() ? city.name.trim() : t().defaultCityName;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
-    function esc(s) {
-      return String(s).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+
+    function formatDisplayDate(iso) {
+      const parts = String(iso || "").split("-");
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
     }
-    function fmtDate(iso) {
-      const p = String(iso || "").split("-");
-      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
-    }
-    function normDate(raw) {
+
+    function normalizeDate(raw) {
       const s = String(raw || "").trim();
       const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
@@ -319,28 +536,22 @@
       if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
       return s.slice(0, 10);
     }
-    function normType(raw) {
+
+    function normalizeType(raw) {
       const s = String(raw || "").toLowerCase().trim();
       if (s.includes("трол") || s.includes("trol")) return "trol";
       if (s.includes("трам") || s.includes("tram")) return "tram";
       return "bus";
     }
 
-    function detectDelimiter(text) {
-      const firstLine = (text.split(/\r?\n/)[0] || "");
-      const counts = {
-        ",": (firstLine.match(/,/g) || []).length,
-        ";": (firstLine.match(/;/g) || []).length,
-        "\t": (firstLine.match(/\t/g) || []).length
-      };
-      if (counts["\t"] > counts[","] && counts["\t"] >= counts[";"]) return "\t";
-      if (counts[";"] > counts[","]) return ";";
-      return ",";
+    function getScoped() {
+      const city = getActiveCity();
+      if (state.cityRecords[city.id]) return state.cityRecords[city.id];
+      if (city.isDefault && !city.csvUrl) return DEMO_DATA;
+      return [];
     }
 
-    function parseCSV(rawText) {
-      const text = String(rawText || "").replace(/^\uFEFF/, "");
-      const delim = detectDelimiter(text);
+    function parseCSV(text) {
       const rows = [];
       let row = [];
       let cell = "";
@@ -354,7 +565,7 @@
           i++;
         } else if (ch === '"') {
           inQuotes = !inQuotes;
-        } else if (ch === delim && !inQuotes) {
+        } else if (ch === "," && !inQuotes) {
           row.push(cell.trim());
           cell = "";
         } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
@@ -373,16 +584,17 @@
         row.push(cell.trim());
         rows.push(row);
       }
+      if (!rows.length) return [];
+
+      const first = (rows[0][0] || "").toLowerCase();
+      const start = first.includes("date") || first.includes("дата") ? 1 : 0;
 
       return rows
+        .slice(start)
         .filter((c) => c.length >= 4 && c[0] && c[2] && c[3])
-        .filter((c) => {
-          const d = c[0].toLowerCase();
-          return !d.includes("date") && !d.includes("дата");
-        })
         .map((c) => ({
-          date: normDate(c[0]),
-          type: normType(c[1]),
+          date: normalizeDate(c[0]),
+          type: normalizeType(c[1]),
           route: String(c[2]).trim(),
           bort: String(c[3]).trim()
         }));
@@ -390,12 +602,12 @@
 
     function renderCityBar() {
       const active = getActiveCity();
-      document.getElementById("cityLinks").innerHTML = CITIES.map((city, i) => {
-        const sep = i < CITIES.length - 1 ? `<span class="city-sep">·</span>` : "";
-        const label = getCityName(city);
+      document.getElementById("cityLinks").innerHTML = state.cities.map((city, i) => {
+        const sep = i < state.cities.length - 1 ? `<span class="city-sep">·</span>` : "";
+        const label = getCityDisplayName(city);
         return active.id === city.id
-          ? `<a class="active-city" data-city-id="${esc(city.id)}">${esc(label)}</a>${sep}`
-          : `<a href="#${esc(city.id)}" data-city-id="${esc(city.id)}">${esc(label)}</a>${sep}`;
+          ? `<a class="active-city" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`
+          : `<a href="#${escapeHtml(city.id)}" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`;
       }).join("");
     }
 
@@ -403,19 +615,22 @@
       const sel = document.getElementById(id);
       const prev = sel.value || "bus";
       const dict = t();
-      sel.innerHTML =
-        `<option value="bus">${esc(dict.types.bus)}</option>` +
-        `<option value="trol">${esc(dict.types.trol)}</option>` +
-        `<option value="tram">${esc(dict.types.tram)}</option>`;
+      sel.innerHTML = `
+        <option value="bus">${escapeHtml(dict.types.bus)}</option>
+        <option value="trol">${escapeHtml(dict.types.trol)}</option>
+        <option value="tram">${escapeHtml(dict.types.tram)}</option>
+      `;
       sel.value = prev;
     }
 
     function applyLanguage() {
       const dict = t();
       document.documentElement.lang = state.lang;
+
       document.querySelectorAll(".lang-switcher a").forEach((a) => {
         a.classList.toggle("active-lang", a.dataset.lang === state.lang);
       });
+
       document.getElementById("chooseActionTitle").textContent = dict.chooseAction;
       document.getElementById("labelDispatchFor").textContent = dict.dispatchFor;
       document.getElementById("btnShowDate").textContent = dict.showBtn;
@@ -436,36 +651,38 @@
       state.lastView = view;
       const box = document.getElementById("resultContainer");
       const dict = t();
-      const city = getActiveCity();
-      const scoped = state.cityRecords[city.id] || [];
+      const activeCity = getActiveCity();
+      const scoped = getScoped();
       box.classList.remove("hidden");
 
-      if (state.cityLoading[city.id] && !scoped.length) {
-        box.innerHTML = `<div class="empty-msg">${esc(dict.loading)}</div>`;
-        return;
-      }
-      if (state.cityErrors[city.id] && !scoped.length) {
-        box.innerHTML = `<div class="empty-msg settings-error">${esc(dict.loadError(state.cityErrors[city.id]))}</div>`;
+      if (scoped.length === 0 && !activeCity.csvUrl) {
+        box.innerHTML = `<div class="empty-msg">${escapeHtml(dict.noCsvMsg(getCityDisplayName(activeCity)))}</div>`;
         return;
       }
 
       if (view.mode === "date") {
+        const { date, includeLow } = view;
         const countsAll = {};
         scoped.forEach((r) => {
           const k = r.type + "|" + r.bort;
           countsAll[k] = (countsAll[k] || 0) + 1;
         });
 
-        let dayRows = scoped.filter((r) => r.date === view.date);
-        if (!view.includeLow) {
+        let dayRows = scoped.filter((r) => r.date === date);
+        if (!includeLow) {
           dayRows = dayRows.filter((r) => (countsAll[r.type + "|" + r.bort] || 0) >= 2);
         }
 
-        const busSet = new Set(), tramSet = new Set(), trolSet = new Set(), routeMap = {};
+        const busSet = new Set();
+        const tramSet = new Set();
+        const trolSet = new Set();
+        const routeMap = {};
+
         dayRows.forEach((r) => {
           if (r.type === "bus") busSet.add(r.bort);
           if (r.type === "tram") tramSet.add(r.bort);
           if (r.type === "trol") trolSet.add(r.bort);
+
           const key = r.type + "|" + r.route;
           if (!routeMap[key]) routeMap[key] = { type: r.type, route: r.route, borts: new Set() };
           routeMap[key].borts.add(r.bort);
@@ -475,64 +692,94 @@
           a.route.localeCompare(b.route, undefined, { numeric: true })
         );
 
-        let html =
-          `<div class="result-heading">${dict.view1Heading(fmtDate(view.date))}</div>` +
-          `<div class="result-summary">${esc(dict.view1Summary(busSet.size, tramSet.size, trolSet.size))}</div>`;
+        let html = `
+          <div class="result-heading">${dict.view1Heading(formatDisplayDate(date))}</div>
+          <div class="result-summary">${escapeHtml(dict.view1Summary(busSet.size, tramSet.size, trolSet.size))}</div>
+        `;
 
         if (!groups.length) {
-          box.innerHTML = html + `<div class="empty-msg">${esc(dict.emptyResult)}</div>`;
+          box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
           return;
         }
 
-        html += `<table class="kstat-table"><thead><tr>` +
-          `<th style="width:120px;">${esc(dict.colRoute)}</th>` +
-          `<th>${esc(dict.colNumbers)}</th>` +
-          `<th style="width:90px;">${esc(dict.colCount)}</th>` +
-          `</tr></thead><tbody>` +
-          groups.map((g) => {
-            const borts = Array.from(g.borts).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-            const links = borts.map((b) =>
-              `<a class="bort-link" href="#bort" data-action="bort" data-type="${g.type}" data-bort="${esc(b)}">${esc(b)}</a>`
-            ).join(" ");
-            return `<tr>` +
-              `<td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${esc(g.route)}">${esc(g.route)}</a></td>` +
-              `<td>${links}</td><td class="num-col">${borts.length}</td></tr>`;
-          }).join("") +
-          `</tbody></table>`;
+        html += `
+          <table class="kstat-table">
+            <thead>
+              <tr>
+                <th style="width:120px;">${escapeHtml(dict.colRoute)}</th>
+                <th>${escapeHtml(dict.colNumbers)}</th>
+                <th style="width:90px;">${escapeHtml(dict.colCount)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${groups.map((g) => {
+                const sortedBorts = Array.from(g.borts).sort((a, b) =>
+                  a.localeCompare(b, undefined, { numeric: true })
+                );
+                const bortLinks = sortedBorts
+                  .map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${g.type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`)
+                  .join(" ");
+                return `
+                  <tr>
+                    <td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${escapeHtml(g.route)}">${escapeHtml(g.route)}</a></td>
+                    <td>${bortLinks}</td>
+                    <td class="num-col">${sortedBorts.length}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
         box.innerHTML = html;
         return;
       }
 
       if (view.mode === "route") {
-        const rows = scoped.filter((r) => r.type === view.type && r.route.toLowerCase() === view.route.toLowerCase());
+        const { type, route } = view;
+        const rows = scoped.filter((r) => r.type === type && r.route.toLowerCase() === route.toLowerCase());
         const byDate = {};
+
         rows.forEach((r) => {
           if (!byDate[r.date]) byDate[r.date] = new Set();
           byDate[r.date].add(r.bort);
         });
+
         const dates = Object.keys(byDate).sort().reverse();
-        let html = `<div class="result-heading">${esc(dict.view2Heading(dict.types[view.type] || view.type, view.route))}</div>`;
+        let html = `<div class="result-heading">${escapeHtml(dict.view2Heading(dict.types[type] || type, route))}</div>`;
 
         if (!dates.length) {
-          box.innerHTML = html + `<div class="empty-msg">${esc(dict.emptyResult)}</div>`;
+          box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
           return;
         }
 
-        html += `<table class="kstat-table"><thead><tr>` +
-          `<th style="width:120px;">${esc(dict.colDate)}</th>` +
-          `<th>${esc(dict.colMachines)}</th>` +
-          `<th style="width:90px;">${esc(dict.colCount)}</th>` +
-          `</tr></thead><tbody>` +
-          dates.map((d) => {
-            const borts = Array.from(byDate[d]).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-            const links = borts.map((b) =>
-              `<a class="bort-link" href="#bort" data-action="bort" data-type="${view.type}" data-bort="${esc(b)}">${esc(b)}</a>`
-            ).join(" ");
-            return `<tr>` +
-              `<td><a class="date-link" href="#date" data-action="date" data-date="${esc(d)}">${esc(d)}</a></td>` +
-              `<td>${links}</td><td class="num-col">${borts.length}</td></tr>`;
-          }).join("") +
-          `</tbody></table>`;
+        html += `
+          <table class="kstat-table">
+            <thead>
+              <tr>
+                <th style="width:120px;">${escapeHtml(dict.colDate)}</th>
+                <th>${escapeHtml(dict.colMachines)}</th>
+                <th style="width:90px;">${escapeHtml(dict.colCount)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dates.map((d) => {
+                const sortedBorts = Array.from(byDate[d]).sort((a, b) =>
+                  a.localeCompare(b, undefined, { numeric: true })
+                );
+                const bortLinks = sortedBorts
+                  .map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`)
+                  .join(" ");
+                return `
+                  <tr>
+                    <td><a class="date-link" href="#date" data-action="date" data-date="${escapeHtml(d)}">${escapeHtml(d)}</a></td>
+                    <td>${bortLinks}</td>
+                    <td class="num-col">${sortedBorts.length}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
         box.innerHTML = html;
         return;
       }
@@ -541,6 +788,7 @@
         const { type, bort, year, month } = view;
         const rows = scoped.filter((r) => r.type === type && r.bort.toLowerCase() === bort.toLowerCase());
         const byDay = {};
+
         rows.forEach((r) => {
           const p = r.date.split("-");
           if (p.length !== 3) return;
@@ -551,70 +799,78 @@
           }
         });
 
-        const startOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const tp = TODAY_ISO.split("-").map(Number);
-        const isCurr = tp[0] === year && tp[1] - 1 === month;
+        const todayParts = TODAY_ISO.split("-").map(Number);
+        const isCurrentMonth = todayParts[0] === year && todayParts[1] - 1 === month;
 
-        let weeksHtml = "", day = 1, w = 0;
+        let weeksHtml = "";
+        let day = 1;
+        let weekIdx = 0;
+
         while (day <= daysInMonth) {
+          const altClass = weekIdx % 2 === 0 ? ' class="cal-week-alt"' : "";
           let cells = "";
           for (let col = 0; col < 7; col++) {
-            if ((w === 0 && col < startOffset) || day > daysInMonth) {
+            if ((weekIdx === 0 && col < startOffset) || day > daysInMonth) {
               cells += `<td class="cal-empty"></td>`;
             } else {
-              const isToday = isCurr && day === tp[2];
-              const lbl = (day === 1 || day === daysInMonth) ? `${day} ${dict.monthsGen[month]}` : String(day);
-              const rt = byDay[day] ? byDay[day].join(", ") : "-";
-              cells += `<td${isToday ? ' class="cal-today"' : ""}>` +
-                `<div class="cal-day-num">${esc(lbl)}</div>` +
-                `<div class="cal-routes">${esc(rt)}</div></td>`;
+              const isToday = isCurrentMonth && day === todayParts[2];
+              const dayLabel = day === 1 || day === daysInMonth
+                ? `${day} ${dict.monthsGen[month]}`
+                : String(day);
+              const routesText = byDay[day] ? byDay[day].join(", ") : "-";
+              cells += `
+                <td${isToday ? ' class="cal-today"' : ""}>
+                  <div class="cal-day-num">${escapeHtml(dayLabel)}</div>
+                  <div class="cal-routes">${escapeHtml(routesText)}</div>
+                </td>
+              `;
               day++;
             }
           }
-          weeksHtml += `<tr${w % 2 === 0 ? ' class="cal-week-alt"' : ""}>${cells}</tr>`;
-          w++;
+          weeksHtml += `<tr${altClass}>${cells}</tr>`;
+          weekIdx++;
         }
 
-        box.innerHTML =
-          `<div class="result-heading">${esc(dict.view3Heading(dict.types[type] || type, bort))}</div>` +
-          `<div class="cal-header">` +
-            `<button type="button" id="calPrev"><</button>` +
-            `<h2 class="cal-month-title">${esc(dict.months[month])} ${year}</h2>` +
-            `<button type="button" id="calNext">></button>` +
-          `</div>` +
-          `<table class="cal-table"><thead><tr>` +
-          dict.weekdays.map((wd) => `<th>${esc(wd)}</th>`).join("") +
-          `</tr></thead><tbody>${weeksHtml}</tbody></table>`;
+        box.innerHTML = `
+          <div class="result-heading">${escapeHtml(dict.view3Heading(dict.types[type] || type, bort))}</div>
+          <div class="cal-header">
+            <button type="button" id="calPrev"><</button>
+            <h2 class="cal-month-title">${escapeHtml(dict.months[month])} ${year}</h2>
+            <button type="button" id="calNext">></button>
+          </div>
+          <table class="cal-table">
+            <thead>
+              <tr>${dict.weekdays.map((w) => `<th>${escapeHtml(w)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>${weeksHtml}</tbody>
+          </table>
+        `;
 
         document.getElementById("calPrev").addEventListener("click", () => {
-          const d = new Date(year, month - 1, 1);
-          renderView({ mode: "bort", type, bort, year: d.getFullYear(), month: d.getMonth() });
+          const prevDate = new Date(year, month - 1, 1);
+          renderView({ mode: "bort", type, bort, year: prevDate.getFullYear(), month: prevDate.getMonth() });
         });
         document.getElementById("calNext").addEventListener("click", () => {
-          const d = new Date(year, month + 1, 1);
-          renderView({ mode: "bort", type, bort, year: d.getFullYear(), month: d.getMonth() });
+          const nextDate = new Date(year, month + 1, 1);
+          renderView({ mode: "bort", type, bort, year: nextDate.getFullYear(), month: nextDate.getMonth() });
         });
       }
     }
 
-    async function loadCityCsv(city) {
+    async function loadCityCsv(city, silent = false) {
       if (!city || !city.csvUrl) return;
-      state.cityLoading[city.id] = true;
-      if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
       try {
         const res = await fetch(city.csvUrl, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const parsed = parseCSV(await res.text());
         if (!parsed.length) throw new Error("Empty CSV");
-        delete state.cityErrors[city.id];
         state.cityRecords[city.id] = parsed;
-      } catch (err) {
-        state.cityErrors[city.id] = err.message || String(err);
-        console.error("CSV load error:", err);
-      } finally {
-        state.cityLoading[city.id] = false;
         if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
+      } catch (err) {
+        if (!silent) console.error("CSV load error:", err);
       }
     }
 
@@ -622,7 +878,7 @@
       a.addEventListener("click", (e) => {
         e.preventDefault();
         state.lang = a.dataset.lang;
-        safeSet(STORAGE_LANG_KEY, state.lang);
+        try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_) {}
         applyLanguage();
       });
     });
@@ -632,64 +888,71 @@
       if (!link) return;
       e.preventDefault();
       state.activeCityId = link.dataset.cityId;
-      safeSet(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
+      saveCities();
       renderCityBar();
       const active = getActiveCity();
-      if (!state.cityRecords[active.id]) loadCityCsv(active);
+      if (active.csvUrl && !state.cityRecords[active.id]) {
+        loadCityCsv(active, true);
+      }
       if (state.lastView) renderView(state.lastView);
     });
 
     document.getElementById("formByDate").addEventListener("submit", (e) => {
       e.preventDefault();
-      renderView({
-        mode: "date",
-        date: document.getElementById("dateInput").value || TODAY_ISO,
-        includeLow: document.getElementById("includeLowCheck").checked
-      });
+      const date = document.getElementById("dateInput").value || TODAY_ISO;
+      const includeLow = document.getElementById("includeLowCheck").checked;
+      renderView({ mode: "date", date, includeLow });
     });
 
     document.getElementById("formByRoute").addEventListener("submit", (e) => {
       e.preventDefault();
+      const type = document.getElementById("routeTypeSelect").value;
       const route = document.getElementById("routeInput").value.trim();
       if (!route) return;
-      renderView({ mode: "route", type: document.getElementById("routeTypeSelect").value, route });
+      renderView({ mode: "route", type, route });
     });
 
     document.getElementById("formByVehicle").addEventListener("submit", (e) => {
       e.preventDefault();
+      const type = document.getElementById("bortTypeSelect").value;
       const bort = document.getElementById("bortInput").value.trim();
       if (!bort) return;
       const [y, m] = TODAY_ISO.split("-").map(Number);
-      renderView({ mode: "bort", type: document.getElementById("bortTypeSelect").value, bort, year: y, month: m - 1 });
+      renderView({ mode: "bort", type, bort, year: y, month: m - 1 });
     });
 
     document.getElementById("resultContainer").addEventListener("click", (e) => {
       const link = e.target.closest("[data-action]");
       if (!link) return;
       e.preventDefault();
+
       const action = link.dataset.action;
       if (action === "date") {
-        document.getElementById("dateInput").value = link.dataset.date;
-        renderView({ mode: "date", date: link.dataset.date, includeLow: document.getElementById("includeLowCheck").checked });
+        const date = link.dataset.date;
+        document.getElementById("dateInput").value = date;
+        const includeLow = document.getElementById("includeLowCheck").checked;
+        renderView({ mode: "date", date, includeLow });
       } else if (action === "route") {
-        document.getElementById("routeTypeSelect").value = link.dataset.type;
-        document.getElementById("routeInput").value = link.dataset.route;
-        renderView({ mode: "route", type: link.dataset.type, route: link.dataset.route });
+        const type = link.dataset.type;
+        const route = link.dataset.route;
+        document.getElementById("routeTypeSelect").value = type;
+        document.getElementById("routeInput").value = route;
+        renderView({ mode: "route", type, route });
       } else if (action === "bort") {
-        document.getElementById("bortTypeSelect").value = link.dataset.type;
-        document.getElementById("bortInput").value = link.dataset.bort;
+        const type = link.dataset.type;
+        const bort = link.dataset.bort;
+        document.getElementById("bortTypeSelect").value = type;
+        document.getElementById("bortInput").value = bort;
         const [y, m] = TODAY_ISO.split("-").map(Number);
-        renderView({ mode: "bort", type: link.dataset.type, bort: link.dataset.bort, year: y, month: m - 1 });
+        renderView({ mode: "bort", type, bort, year: y, month: m - 1 });
       }
     });
 
     applyLanguage();
-    renderView({
-      mode: "date",
-      date: document.getElementById("dateInput").value || TODAY_ISO,
-      includeLow: document.getElementById("includeLowCheck").checked
-    });
-    loadCityCsv(getActiveCity());
+    const activeCity = getActiveCity();
+    if (activeCity.csvUrl) {
+      loadCityCsv(activeCity, true);
+    }
   </script>
 </body>
 </html>
