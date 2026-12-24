@@ -339,11 +339,10 @@
 
   <hr />
 
-  <!-- Блок 3 классических форм поиска -->
+  <!-- Блок 3 классических форм -->
   <div class="action-block">
     <div id="chooseActionTitle" class="action-title"></div>
 
-    <!-- 1. Випуск на дату -->
     <form id="formByDate" class="form-row">
       <span id="labelDispatchFor" class="form-label"></span>
       <input type="date" id="dateInput" value="2026-12-20" />
@@ -354,7 +353,6 @@
       </label>
     </form>
 
-    <!-- 2. Машини, що працюють на маршруті -->
     <form id="formByRoute" class="form-row">
       <span id="labelByRouteTitle" class="form-label"></span>
       <select id="routeTypeSelect"></select>
@@ -363,7 +361,6 @@
       <button type="submit" id="btnShowRoute"></button>
     </form>
 
-    <!-- 3. Маршрути, на яких працює машина -->
     <form id="formByVehicle" class="form-row">
       <span id="labelByVehicleTitle" class="form-label"></span>
       <select id="bortTypeSelect"></select>
@@ -375,12 +372,10 @@
 
   <hr />
 
-  <!-- Контейнер вывода результатов -->
   <div id="resultContainer" class="hidden"></div>
 
   <hr />
 
-  <!-- Подвал -->
   <div class="footer">
     <span>(C) kstat-clone</span>
   </div>
@@ -492,12 +487,9 @@
         weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
       }
     };
-
+        // =========================================================================
+    // 3. СПИСОК ГОРОДОВ
     // =========================================================================
-    // 3. СПИСОК ГОРОДОВ (РЕДАКТИРУЕШЬ ТОЛЬКО ТЫ В КОДЕ НА GITHUB)
-    // =========================================================================
-    // Чтобы добавить новый город для ВСЕХ игроков — просто добавь строку в этот массив:
-    // { id: "city-2", name: "Название города", csvUrl: "https://.../gviz/tq?tqx=out:csv", isDefault: false }
     function createDefaultCities() {
       return [
         {
@@ -597,6 +589,28 @@
       return "bus";
     }
 
+    // Нормализация бортового номера: любые буквы, цифры и символы сохраняются.
+    function normalizeBort(value) {
+      return String(value ?? "").trim().normalize("NFC").toLocaleLowerCase();
+    }
+
+    // При поиске маршрута допускается ввод как с префиксом, так и без него.
+    function normalizeRoute(type, value) {
+      let route = String(value ?? "").trim();
+      const prefixes = {
+        bus: /^А\s*/i,
+        trol: /^ТР\s*/i,
+        tram: /^Т\s*/i
+      };
+      return route.replace(prefixes[type] || /$^/, "").trim().toLocaleLowerCase();
+    }
+
+    // Префиксы отображаются в зависимости от типа транспорта.
+    function formatRoute(type, route) {
+      const prefixes = { bus: "А", trol: "ТР", tram: "Т" };
+      return `${prefixes[type] || ""}${String(route ?? "").trim()}`;
+    }
+
     function getScoped() {
       const city = getActiveCity();
       if (state.cityRecords[city.id]) return state.cityRecords[city.id];
@@ -649,7 +663,7 @@
           date: normalizeDate(c[0]),
           type: normalizeType(c[1]),
           route: String(c[2]).trim(),
-          bort: String(c[3]).trim()
+          bort: String(c[3] ?? "").trim().normalize("NFC")
         }));
     }
 
@@ -706,9 +720,8 @@
       renderCityBar();
       if (state.lastView) renderView(state.lastView);
     }
-
-    // =========================================================================
-    // 6. РЕНДЕР 3 ВИДОВ (ТОЧНО КАК НА СКРИНШОТАХ)
+        // =========================================================================
+    // 6. РЕНДЕР 3 ВИДОВ
     // =========================================================================
     function renderView(view) {
       state.lastView = view;
@@ -724,7 +737,7 @@
       }
 
       // -----------------------------------------------------------------------
-      // ВИД 1: «Випуск на дату» (скриншот 1)
+      // ВИД 1: «Выпуск на дату»
       // -----------------------------------------------------------------------
       if (view.mode === "date") {
         const { date, includeLow } = view;
@@ -787,7 +800,7 @@
                   .join(" ");
                 return `
                   <tr>
-                    <td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${escapeHtml(g.route)}">${escapeHtml(g.route)}</a></td>
+                    <td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${escapeHtml(g.route)}">${escapeHtml(formatRoute(g.type, g.route))}</a></td>
                     <td>${bortLinks}</td>
                     <td class="num-col">${sortedBorts.length}</td>
                   </tr>
@@ -801,11 +814,13 @@
       }
 
       // -----------------------------------------------------------------------
-      // ВИД 2: «Машини, що працюють на маршруті» (скриншот 2)
+      // ВИД 2: «Машины, работающие на маршруте»
       // -----------------------------------------------------------------------
       if (view.mode === "route") {
         const { type, route } = view;
-        const rows = scoped.filter((r) => r.type === type && r.route.toLowerCase() === route.toLowerCase());
+        const rows = scoped.filter((r) =>
+          r.type === type && normalizeRoute(r.type, r.route) === normalizeRoute(type, route)
+        );
         const byDate = {};
 
         rows.forEach((r) => {
@@ -814,7 +829,7 @@
         });
 
         const dates = Object.keys(byDate).sort().reverse();
-        let html = `<div class="result-heading">${escapeHtml(dict.view2Heading(dict.types[type] || type, route))}</div>`;
+        let html = `<div class="result-heading">${escapeHtml(dict.view2Heading(dict.types[type] || type, formatRoute(type, route)))}</div>`;
 
         if (!dates.length) {
           box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
@@ -854,11 +869,13 @@
       }
 
       // -----------------------------------------------------------------------
-      // ВИД 3: «Маршрути, на яких працює машина» — календарь (скриншот 3)
+      // ВИД 3: «Маршруты, на которых работает машина» — календарь
       // -----------------------------------------------------------------------
       if (view.mode === "bort") {
         const { type, bort, year, month } = view;
-        const rows = scoped.filter((r) => r.type === type && r.bort.toLowerCase() === bort.toLowerCase());
+        const rows = scoped.filter((r) =>
+          r.type === type && normalizeBort(r.bort) === normalizeBort(bort)
+        );
         const byDay = {};
 
         rows.forEach((r) => {
@@ -872,7 +889,7 @@
         });
 
         const firstDay = new Date(year, month, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Пн = 0
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
 
         const todayParts = TODAY_ISO.split("-").map(Number);
@@ -893,7 +910,9 @@
               const dayLabel = day === 1 || day === daysInMonth
                 ? `${day} ${dict.monthsGen[month]}`
                 : String(day);
-              const routesText = byDay[day] ? byDay[day].join(", ") : "-";
+              const routesText = byDay[day]
+                ? byDay[day].map((route) => formatRoute(type, route)).join(", ")
+                : "-";
               cells += `
                 <td${isToday ? ' class="cal-today"' : ""}>
                   <div class="cal-day-num">${escapeHtml(dayLabel)}</div>
@@ -932,8 +951,7 @@
         });
       }
     }
-
-    // =========================================================================
+        // =========================================================================
     // 7. ЗАГРУЗКА CSV ДЛЯ КОНКРЕТНОГО ГОРОДА
     // =========================================================================
     async function loadCityCsv(city, silent = false) {
