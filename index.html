@@ -383,270 +383,130 @@
   <!-- Подвал -->
   <div class="footer">
     <span>(C) kstat-clone</span>
-    &middot;
-    <a id="toggleSettingsLink" href="#settings">[Налаштування / Додати місто]</a>
-  </div>
-
-  <!-- Встроенная панель настроек и управления городами -->
-  <div id="settingsPanel" class="settings-panel hidden">
-    <div id="settingsTitle" style="font-weight:bold; margin-bottom:4px;"></div>
-    <div id="settingsHint"></div>
-
-    <table class="city-manage-table">
-      <thead>
-        <tr>
-          <th id="thCityName">Місто</th>
-          <th id="thCityCsv">CSV Google Таблиці</th>
-          <th id="thCityActions">Дії</th>
-        </tr>
-      </thead>
-      <tbody id="cityManageBody"></tbody>
-    </table>
-
-    <div class="city-add-box">
-      <div id="addCityTitle" style="font-weight:bold; margin-bottom:4px;"></div>
-      <label for="newCityName" id="lblNewCityName"></label>
-      <input type="text" id="newCityName" />
-      <label for="newCityCsv" id="lblNewCityCsv"></label>
-      <input type="url" id="newCityCsv" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
-      <div class="form-row">
-        <button type="button" id="btnSaveCity"></button>
-        <button type="button" id="btnCancelEdit" class="hidden"></button>
-        <button type="button" id="btnResetCities"></button>
-      </div>
-    </div>
-
-    <div id="settingsStatus" class="settings-status"></div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. СЛОВАРИ ПЕРЕВОДОВ (UA / RU / EN)
+    // 1. КОНСТАНТЫ И НАСТРОЙКИ
+    // =========================================================================
+    const STORAGE_LANG_KEY = "kstat_lang";
+    const STORAGE_CITIES_KEY = "kstat_cities";
+    const STORAGE_ACTIVE_CITY_KEY = "kstat_active_city";
+    const DEFAULT_CITY_ID = "default-city";
+    const TODAY_ISO = "2026-12-20";
+
+    const DEMO_DATA = [];
+
+    // =========================================================================
+    // 2. ПЕРЕВОДЫ (UA / RU / EN)
     // =========================================================================
     const I18N = {
       ua: {
-        chooseAction: "Оберіть необхідну дію:",
-        dispatchFor: "Випуск на:",
-        showBtn: "Показати",
-        showLow: "Показати з малою кількістю появ",
-        byRouteTitle: "Машини, що працюють на маршруті:",
-        routeWord: "Маршрут",
-        byVehicleTitle: "Маршрути, на яких працює машина:",
-        bortWord: "Бортовий номер",
-        types: { bus: "Автобус", trol: "Тролейбус", tram: "Трамвай" },
         defaultCityName: "Нове Данилове",
-        view1Heading: (d) => `Машини що працювали <b>${d}</b>:`,
-        view1Summary: (b, tr, tl) => `В цей день зафіксовано: ${b} автобусів ${tr} трамваїв ${tl} тролейбусів`,
+        chooseAction: "Виберіть дію:",
+        dispatchFor: "Випуск на дату:",
+        showBtn: "Показати",
+        showLow: "показувати рідкісні виїзди",
+        byRouteTitle: "Машини, що працюють на маршруті:",
+        routeWord: "маршрут",
+        byVehicleTitle: "Маршрути, на яких працює машина:",
+        bortWord: "бортовий номер",
+        types: {
+          bus: "Автобус",
+          trol: "Тролейбус",
+          tram: "Трамвай"
+        },
+        view1Heading: (d) => `Випуск за <b>${d}</b>`,
+        view1Summary: (b, tr, tl) => `Автобусів: ${b}, трамваїв: ${tr}, тролейбусів: ${tl}`,
+        view2Heading: (t, r) => `Машини, що працюють на маршруті: ${t} ${r}`,
+        view3Heading: (t, b) => `Маршрути, на яких працює машина: ${t} ${b}`,
         colRoute: "Маршрут",
-        colNumbers: "номери",
-        colCount: "кількість",
-        view2Heading: (type, route) => `${type}, маршрут № ${route}`,
+        colNumbers: "Бортові номери",
+        colCount: "Кількість",
         colDate: "Дата",
-        colMachines: "машини",
-        view3Heading: (type, bort) => `${type}, бортовий № ${bort}`,
-        weekdays: ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"],
+        colMachines: "Машини",
+        emptyResult: "Немає даних за вибраними параметрами.",
+        noCsvMsg: (city) => `Для міста «${city}» не вказано посилання на CSV.`,
         months: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"],
-        monthsGen: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
-        emptyResult: "Даних не знайдено.",
-        noCsvMsg: (name) => `Місто «${name}» підключено, але посилання на CSV ще не вказано. Відкрийте «[Налаштування / Додати місто]», щоб додати CSV Google Таблиці.`,
-        settingsToggle: "[Налаштування / Додати місто]",
-        settingsTitle: "Керування містами",
-        settingsHint: "Для кожного міста можна вказати своє посилання на опублікований CSV Google Таблиці (колонки: date, type, route, bort).",
-        thCityName: "Місто",
-        thCityCsv: "CSV",
-        thCityActions: "Дії",
-        csvDemoLabel: "(демо-дані)",
-        csvEmptyLabel: "(не вказано)",
-        editBtn: "Ред.",
-        delBtn: "Вид.",
-        addCityTitle: "Додати місто:",
-        editCityTitle: "Редагувати місто:",
-        lblNewCityName: "Назва міста:",
-        lblNewCityCsv: "Посилання на CSV (необов'язково):",
-        addBtn: "Додати місто",
-        saveBtn: "Зберегти зміни",
-        cancelBtn: "Скасувати",
-        resetBtn: "Скинути до Нове Данилове",
-        statusSaved: (name) => `Місто «${name}» збережено.`,
-        statusDeleted: "Місто видалено.",
-        statusLastCity: "Не можна видалити останнє місто.",
-        statusNeedName: "Вкажіть назву міста.",
-        statusLoaded: (name, n) => `${name}: завантажено записів — ${n}.`,
-        statusReset: "Відновлено список за замовчуванням (Нове Данилове).",
-        statusError: (m) => `Помилка: ${m}`
+        monthsGen: ["січ.", "лют.", "бер.", "квіт.", "трав.", "черв.", "лип.", "серп.", "вер.", "жовт.", "лист.", "груд."],
+        weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"]
       },
       ru: {
-        chooseAction: "Выберите необходимое действие:",
-        dispatchFor: "Выпуск на:",
-        showBtn: "Показать",
-        showLow: "Показать с малым количеством появлений",
-        byRouteTitle: "Машины, работающие на маршруте:",
-        routeWord: "Маршрут",
-        byVehicleTitle: "Маршруты, на которых работает машина:",
-        bortWord: "Бортовой номер",
-        types: { bus: "Автобус", trol: "Троллейбус", tram: "Трамвай" },
         defaultCityName: "Новое Данилово",
-        view1Heading: (d) => `Машины, работавшие <b>${d}</b>:`,
-        view1Summary: (b, tr, tl) => `В этот день зафиксировано: ${b} автобусов ${tr} трамваев ${tl} троллейбусов`,
+        chooseAction: "Выберите действие:",
+        dispatchFor: "Выпуск на дату:",
+        showBtn: "Показать",
+        showLow: "показывать редкие выезды",
+        byRouteTitle: "Машины, работающие на маршруте:",
+        routeWord: "маршрут",
+        byVehicleTitle: "Маршруты, на которых работает машина:",
+        bortWord: "бортовой номер",
+        types: {
+          bus: "Автобус",
+          trol: "Троллейбус",
+          tram: "Трамвай"
+        },
+        view1Heading: (d) => `Выпуск за <b>${d}</b>`,
+        view1Summary: (b, tr, tl) => `Автобусов: ${b}, трамваев: ${tr}, троллейбусов: ${tl}`,
+        view2Heading: (t, r) => `Машины, работающие на маршруте: ${t} ${r}`,
+        view3Heading: (t, b) => `Маршруты, на которых работает машина: ${t} ${b}`,
         colRoute: "Маршрут",
-        colNumbers: "номера",
-        colCount: "количество",
-        view2Heading: (type, route) => `${type}, маршрут № ${route}`,
+        colNumbers: "Бортовые номера",
+        colCount: "Количество",
         colDate: "Дата",
-        colMachines: "машины",
-        view3Heading: (type, bort) => `${type}, бортовой № ${bort}`,
-        weekdays: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"],
+        colMachines: "Машины",
+        emptyResult: "Нет данных по выбранным параметрам.",
+        noCsvMsg: (city) => `Для города «${city}» не указана ссылка на CSV.`,
         months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
-        monthsGen: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
-        emptyResult: "Данных не найдено.",
-        noCsvMsg: (name) => `Город «${name}» подключён, но ссылка на CSV ещё не указана. Откройте «[Настройки / Добавить город]», чтобы указать CSV Google Таблицы.`,
-        settingsToggle: "[Настройки / Добавить город]",
-        settingsTitle: "Управление городами",
-        settingsHint: "Для каждого города можно указать свою ссылку на опубликованный CSV Google Таблицы (колонки: date, type, route, bort).",
-        thCityName: "Город",
-        thCityCsv: "CSV",
-        thCityActions: "Действия",
-        csvDemoLabel: "(демо-данные)",
-        csvEmptyLabel: "(не указано)",
-        editBtn: "Ред.",
-        delBtn: "Уд.",
-        addCityTitle: "Добавить город:",
-        editCityTitle: "Редактировать город:",
-        lblNewCityName: "Название города:",
-        lblNewCityCsv: "Ссылка на CSV (необязательно):",
-        addBtn: "Добавить город",
-        saveBtn: "Сохранить изменения",
-        cancelBtn: "Отмена",
-        resetBtn: "Сбросить к Новое Данилово",
-        statusSaved: (name) => `Город «${name}» сохранён.`,
-        statusDeleted: "Город удалён.",
-        statusLastCity: "Нельзя удалить последний город.",
-        statusNeedName: "Укажите название города.",
-        statusLoaded: (name, n) => `${name}: загружено записей — ${n}.`,
-        statusReset: "Восстановлен список по умолчанию (Новое Данилово).",
-        statusError: (m) => `Ошибка: ${m}`
+        monthsGen: ["янв.", "фев.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сен.", "окт.", "ноя.", "дек."],
+        weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
       },
       en: {
-        chooseAction: "Select an action:",
-        dispatchFor: "Output for:",
+        defaultCityName: "Nove Danylovo",
+        chooseAction: "Choose action:",
+        dispatchFor: "Dispatch for date:",
         showBtn: "Show",
-        showLow: "Show with low appearance count",
+        showLow: "show rare trips",
         byRouteTitle: "Vehicles operating on route:",
-        routeWord: "Route",
-        byVehicleTitle: "Routes served by vehicle:",
-        bortWord: "Fleet number",
-        types: { bus: "Bus", trol: "Trolleybus", tram: "Tram" },
-        defaultCityName: "Novoe Danilovo",
-        view1Heading: (d) => `Vehicles operated on <b>${d}</b>:`,
-        view1Summary: (b, tr, tl) => `Recorded on this day: ${b} buses ${tr} trams ${tl} trolleybuses`,
+        routeWord: "route",
+        byVehicleTitle: "Routes operated by vehicle:",
+        bortWord: "fleet number",
+        types: {
+          bus: "Bus",
+          trol: "Trolleybus",
+          tram: "Tram"
+        },
+        view1Heading: (d) => `Dispatch for <b>${d}</b>`,
+        view1Summary: (b, tr, tl) => `Buses: ${b}, trams: ${tr}, trolleybuses: ${tl}`,
+        view2Heading: (t, r) => `Vehicles on route: ${t} ${r}`,
+        view3Heading: (t, b) => `Routes for vehicle: ${t} ${b}`,
         colRoute: "Route",
-        colNumbers: "numbers",
-        colCount: "count",
-        view2Heading: (type, route) => `${type}, route # ${route}`,
+        colNumbers: "Fleet numbers",
+        colCount: "Count",
         colDate: "Date",
-        colMachines: "vehicles",
-        view3Heading: (type, bort) => `${type}, fleet # ${bort}`,
-        weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        colMachines: "Vehicles",
+        emptyResult: "No data for the selected criteria.",
+        noCsvMsg: (city) => `No CSV link configured for "${city}".`,
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         monthsGen: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-        emptyResult: "No data found.",
-        noCsvMsg: (name) => `City "${name}" is connected, but no CSV URL is set yet. Open "[Settings / Add city]" to link a Google Sheets CSV.`,
-        settingsToggle: "[Settings / Add city]",
-        settingsTitle: "City management",
-        settingsHint: "Each city can have its own published Google Sheets CSV URL (columns: date, type, route, bort).",
-        thCityName: "City",
-        thCityCsv: "CSV",
-        thCityActions: "Actions",
-        csvDemoLabel: "(demo data)",
-        csvEmptyLabel: "(not set)",
-        editBtn: "Edit",
-        delBtn: "Del",
-        addCityTitle: "Add city:",
-        editCityTitle: "Edit city:",
-        lblNewCityName: "City name:",
-        lblNewCityCsv: "CSV URL (optional):",
-        addBtn: "Add city",
-        saveBtn: "Save changes",
-        cancelBtn: "Cancel",
-        resetBtn: "Reset to Novoe Danilovo",
-        statusSaved: (name) => `City "${name}" saved.`,
-        statusDeleted: "City deleted.",
-        statusLastCity: "Cannot delete the last remaining city.",
-        statusNeedName: "Please enter a city name.",
-        statusLoaded: (name, n) => `${name}: loaded records — ${n}.`,
-        statusReset: "Default city list restored (Novoe Danilovo).",
-        statusError: (m) => `Error: ${m}`
+        weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
       }
     };
 
-    const DEFAULT_CITY_ID = "novoe-danilovo";
-    const TODAY_ISO = "2026-12-20";
-    const STORAGE_CITIES_KEY = "kstat_v3_cities";
-    const STORAGE_ACTIVE_CITY_KEY = "kstat_v3_active_city";
-    const STORAGE_LANG_KEY = "kstat_v3_lang";
-
     // =========================================================================
-    // 2. ДЕМО-ДАННЫЕ ДЛЯ «НОВОЕ ДАНИЛОВО» (ТОЛЬКО date, type, route, bort)
+    // 3. СПИСОК ГОРОДОВ (РЕДАКТИРУЕШЬ ТОЛЬКО ТЫ В КОДЕ НА GITHUB)
     // =========================================================================
-    const DEMO_DATA = [];
-
-    function pushMany(date, type, route, borts) {
-      borts.forEach((b) => DEMO_DATA.push({ date, type, route: String(route), bort: String(b) }));
-    }
-
-    // 2026-12-20 — Автобусы
-    pushMany("2026-12-20", "bus", "A1M", ["8648", "8650", "8652", "8655", "8672", "8674", "8688"]);
-    pushMany("2026-12-20", "bus", "A1МД", ["8633", "8670", "8676", "8684"]);
-    pushMany("2026-12-20", "bus", "A2", ["7814"]);
-    pushMany("2026-12-20", "bus", "A3M", ["4223", "4225", "4237", "4241", "4243", "4247", "4721", "8220"]);
-    pushMany("2026-12-20", "bus", "A5", ["1856"]);
-    pushMany("2026-12-20", "bus", "A6", ["4662", "4689", "8681"]);
-    pushMany("2026-12-20", "bus", "A11", ["4216", "4220", "4728", "8209"]);
-    pushMany("2026-12-20", "bus", "3", ["3374", "3381", "3386"]);
-
-    // 2026-12-20 — Троллейбусы
-    pushMany("2026-12-20", "trol", "Тр3", ["1089", "1092", "1101", "1104"]);
-    pushMany("2026-12-20", "trol", "Тр8", ["1022", "1045", "1112"]);
-    pushMany("2026-12-20", "trol", "Тр14", ["1015", "1018", "1077"]);
-
-    // 2026-12-20 — Трамваи
-    pushMany("2026-12-20", "tram", "3", ["387", "394", "401", "415"]);
-    pushMany("2026-12-20", "tram", "10", ["355", "362", "378"]);
-    pushMany("2026-12-20", "tram", "16", ["402", "418", "425"]);
-
-    // История автобуса маршрут № 3 (как на скриншоте 2)
-    pushMany("2026-12-19", "bus", "3", ["5140", "5160"]);
-    pushMany("2026-12-18", "bus", "3", ["5140", "5160"]);
-    pushMany("2026-12-15", "bus", "3", ["5160"]);
-    pushMany("2026-12-10", "bus", "3", ["5141", "5160"]);
-    pushMany("2026-12-07", "bus", "3", ["5141", "5160"]);
-
-    // История трамвая бортовой № 423 на декабрь 2026 (как на скриншоте 3)
-    DEMO_DATA.push(
-      { date: "2026-12-07", type: "tram", route: "16", bort: "423" },
-      { date: "2026-12-07", type: "tram", route: "ТР16", bort: "423" },
-      { date: "2026-12-08", type: "tram", route: "16", bort: "423" },
-      { date: "2026-12-10", type: "tram", route: "ТР03", bort: "423" },
-      { date: "2026-12-10", type: "tram", route: "3", bort: "423" },
-      { date: "2026-12-11", type: "tram", route: "16", bort: "423" },
-      { date: "2026-12-13", type: "tram", route: "ТР16", bort: "423" },
-      { date: "2026-12-13", type: "tram", route: "16", bort: "423" },
-      { date: "2026-12-15", type: "tram", route: "16", bort: "423" },
-      { date: "2026-12-19", type: "tram", route: "16", bort: "423" }
-    );
-
-    // Повторные выходы некоторых машин для чекбокса «з малою кількістю появ»
-    pushMany("2026-12-19", "bus", "A1M", ["8648", "8650", "8652", "8655", "8672", "8674", "8688"]);
-    pushMany("2026-12-19", "bus", "A3M", ["4223", "4225", "4237", "4241", "4243", "4247", "4721", "8220"]);
-    pushMany("2026-12-19", "trol", "Тр3", ["1089", "1092", "1101", "1104"]);
-    pushMany("2026-12-19", "tram", "3", ["387", "394", "401", "415"]);
-    pushMany("2026-12-19", "tram", "16", ["402", "418", "425"]);
-
-    // =========================================================================
-    // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (СПИСОК ГОРОДОВ В localStorage)
-    // =========================================================================
+    // Чтобы добавить новый город для ВСЕХ игроков — просто добавь строку в этот массив:
+    // { id: "city-2", name: "Название города", csvUrl: "https://.../gviz/tq?tqx=out:csv", isDefault: false }
     function createDefaultCities() {
-      return [{ id: DEFAULT_CITY_ID, name: "", csvUrl: "", isDefault: true }];
+      return [
+        {
+          id: DEFAULT_CITY_ID,
+          name: "",
+          csvUrl: "https://docs.google.com/spreadsheets/d/1_95dszXCfeTxR8ntLd1lZKpZ9paHiPuarF_cuNvR5_0/gviz/tq?tqx=out:csv",
+          isDefault: true
+        }
+      ];
     }
 
     function safeGetStorage(key) {
@@ -676,15 +536,13 @@
 
     const state = {
       lang: safeGetStorage(STORAGE_LANG_KEY) || "ua",
-      cities: loadCitiesFromStorage(),
+      cities: createDefaultCities(),
       activeCityId: safeGetStorage(STORAGE_ACTIVE_CITY_KEY) || DEFAULT_CITY_ID,
       cityRecords: {},
-      editingCityId: null,
       lastView: null
     };
 
     function saveCities() {
-      safeSetStorage(STORAGE_CITIES_KEY, JSON.stringify(state.cities));
       safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
     }
 
@@ -810,29 +668,7 @@
     }
 
     function renderCityManageTable() {
-      const dict = t();
-      const body = document.getElementById("cityManageBody");
-      body.innerHTML = state.cities.map((city) => {
-        const name = getCityDisplayName(city);
-        const csvInfo = city.csvUrl
-          ? escapeHtml(city.csvUrl)
-          : escapeHtml(city.isDefault ? dict.csvDemoLabel : dict.csvEmptyLabel);
-        return `
-          <tr>
-            <td><b>${escapeHtml(name)}</b></td>
-            <td>${csvInfo}</td>
-            <td style="white-space:nowrap;">
-              <button type="button" data-edit-city="${escapeHtml(city.id)}">${escapeHtml(dict.editBtn)}</button>
-              <button type="button" data-del-city="${escapeHtml(city.id)}">${escapeHtml(dict.delBtn)}</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      const isEditing = Boolean(state.editingCityId);
-      document.getElementById("addCityTitle").textContent = isEditing ? dict.editCityTitle : dict.addCityTitle;
-      document.getElementById("btnSaveCity").textContent = isEditing ? dict.saveBtn : dict.addBtn;
-      document.getElementById("btnCancelEdit").classList.toggle("hidden", !isEditing);
+      // Панель управления скрыта — города редактируются только владельцем в коде.
     }
 
     function fillTypeSelect(id) {
@@ -865,20 +701,9 @@
       document.getElementById("labelByVehicleTitle").textContent = dict.byVehicleTitle;
       document.getElementById("labelBortWord").textContent = dict.bortWord;
       document.getElementById("btnShowVehicle").textContent = dict.showBtn;
-      document.getElementById("toggleSettingsLink").textContent = dict.settingsToggle;
-      document.getElementById("settingsTitle").textContent = dict.settingsTitle;
-      document.getElementById("settingsHint").textContent = dict.settingsHint;
-      document.getElementById("thCityName").textContent = dict.thCityName;
-      document.getElementById("thCityCsv").textContent = dict.thCityCsv;
-      document.getElementById("thCityActions").textContent = dict.thCityActions;
-      document.getElementById("lblNewCityName").textContent = dict.lblNewCityName;
-      document.getElementById("lblNewCityCsv").textContent = dict.lblNewCityCsv;
-      document.getElementById("btnCancelEdit").textContent = dict.cancelBtn;
-      document.getElementById("btnResetCities").textContent = dict.resetBtn;
       fillTypeSelect("routeTypeSelect");
       fillTypeSelect("bortTypeSelect");
       renderCityBar();
-      renderCityManageTable();
       if (state.lastView) renderView(state.lastView);
     }
 
@@ -1113,21 +938,16 @@
     // =========================================================================
     async function loadCityCsv(city, silent = false) {
       if (!city || !city.csvUrl) return;
-      const dict = t();
-      const status = document.getElementById("settingsStatus");
-      status.className = "settings-status";
       try {
         const res = await fetch(city.csvUrl, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const parsed = parseCSV(await res.text());
         if (!parsed.length) throw new Error("Empty CSV");
         state.cityRecords[city.id] = parsed;
-        if (!silent) status.textContent = dict.statusLoaded(getCityDisplayName(city), parsed.length);
         if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
       } catch (err) {
         if (!silent) {
-          status.textContent = dict.statusError(err.message);
-          status.classList.add("settings-error");
+          console.error("CSV load error:", err);
         }
       }
     }
@@ -1202,115 +1022,6 @@
         document.getElementById("dateInput").value = link.dataset.date;
         renderView({ mode: "date", date: link.dataset.date, includeLow: document.getElementById("includeLowCheck").checked });
       }
-    });
-
-    // Настройки и управление городами
-    document.getElementById("toggleSettingsLink").addEventListener("click", (e) => {
-      e.preventDefault();
-      const panel = document.getElementById("settingsPanel");
-      panel.classList.toggle("hidden");
-      renderCityManageTable();
-    });
-
-    document.getElementById("cityManageBody").addEventListener("click", (e) => {
-      const editBtn = e.target.closest("[data-edit-city]");
-      if (editBtn) {
-        const city = state.cities.find((c) => c.id === editBtn.dataset.editCity);
-        if (!city) return;
-        state.editingCityId = city.id;
-        document.getElementById("newCityName").value = getCityDisplayName(city);
-        document.getElementById("newCityCsv").value = city.csvUrl || "";
-        renderCityManageTable();
-        return;
-      }
-
-      const delBtn = e.target.closest("[data-del-city]");
-      if (delBtn) {
-        const st = document.getElementById("settingsStatus");
-        st.className = "settings-status";
-        if (state.cities.length <= 1) {
-          st.textContent = t().statusLastCity;
-          st.classList.add("settings-error");
-          return;
-        }
-        const id = delBtn.dataset.delCity;
-        state.cities = state.cities.filter((c) => c.id !== id);
-        delete state.cityRecords[id];
-        if (state.activeCityId === id) state.activeCityId = state.cities[0].id;
-        if (state.editingCityId === id) {
-          state.editingCityId = null;
-          document.getElementById("newCityName").value = "";
-          document.getElementById("newCityCsv").value = "";
-        }
-        saveCities();
-        renderCityBar();
-        renderCityManageTable();
-        st.textContent = t().statusDeleted;
-        if (state.lastView) renderView(state.lastView);
-      }
-    });
-
-    document.getElementById("btnSaveCity").addEventListener("click", () => {
-      const st = document.getElementById("settingsStatus");
-      st.className = "settings-status";
-      const name = document.getElementById("newCityName").value.trim();
-      const csvUrl = document.getElementById("newCityCsv").value.trim();
-      if (!name) {
-        st.textContent = t().statusNeedName;
-        st.classList.add("settings-error");
-        return;
-      }
-
-      let targetCity;
-      if (state.editingCityId) {
-        targetCity = state.cities.find((c) => c.id === state.editingCityId);
-        if (targetCity) {
-          targetCity.name = name;
-          targetCity.csvUrl = csvUrl;
-          delete state.cityRecords[targetCity.id];
-        }
-        state.editingCityId = null;
-      } else {
-        const id = "city-" + Date.now();
-        targetCity = { id, name, csvUrl, isDefault: false };
-        state.cities.push(targetCity);
-        state.activeCityId = id;
-      }
-
-      document.getElementById("newCityName").value = "";
-      document.getElementById("newCityCsv").value = "";
-      saveCities();
-      renderCityBar();
-      renderCityManageTable();
-      st.textContent = t().statusSaved(name);
-      if (targetCity && targetCity.csvUrl) {
-        loadCityCsv(targetCity, false);
-      } else if (state.lastView) {
-        renderView(state.lastView);
-      }
-    });
-
-    document.getElementById("btnCancelEdit").addEventListener("click", () => {
-      state.editingCityId = null;
-      document.getElementById("newCityName").value = "";
-      document.getElementById("newCityCsv").value = "";
-      renderCityManageTable();
-    });
-
-    document.getElementById("btnResetCities").addEventListener("click", () => {
-      state.cities = createDefaultCities();
-      state.activeCityId = DEFAULT_CITY_ID;
-      state.cityRecords = {};
-      state.editingCityId = null;
-      document.getElementById("newCityName").value = "";
-      document.getElementById("newCityCsv").value = "";
-      saveCities();
-      renderCityBar();
-      renderCityManageTable();
-      const st = document.getElementById("settingsStatus");
-      st.className = "settings-status";
-      st.textContent = t().statusReset;
-      if (state.lastView) renderView(state.lastView);
     });
 
     // =========================================================================
