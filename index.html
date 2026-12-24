@@ -112,7 +112,6 @@
       display: none !important;
     }
 
-    /* Таблицы (Скриншот 1 и 2) */
     .result-heading {
       margin: 4px 0 2px 0;
       font-size: 13px;
@@ -175,7 +174,6 @@
       text-decoration: underline;
     }
 
-    /* Календарь для бортового номера (Скриншот 3) */
     .cal-header {
       display: flex;
       align-items: center;
@@ -248,68 +246,6 @@
       max-width: 900px;
     }
 
-    /* Панель настроек и городов */
-    .settings-panel {
-      margin-top: 10px;
-      padding: 10px;
-      border: 1px solid #999999;
-      background-color: #f7f7f7;
-      max-width: 760px;
-      font-size: 12px;
-    }
-
-    .settings-status {
-      margin-top: 6px;
-      color: #006600;
-    }
-
-    .settings-error {
-      color: #990000;
-    }
-
-    .city-manage-table {
-      border-collapse: collapse;
-      width: 100%;
-      margin: 6px 0 8px 0;
-      font-size: 12px;
-      background-color: #ffffff;
-    }
-
-    .city-manage-table th {
-      background-color: #777777;
-      color: #ffffff;
-      font-weight: bold;
-      text-align: left;
-      padding: 3px 6px;
-      border: 1px solid #555555;
-    }
-
-    .city-manage-table td {
-      padding: 3px 6px;
-      border: 1px solid #999999;
-      vertical-align: middle;
-      word-break: break-all;
-    }
-
-    .city-add-box {
-      border-top: 1px solid #cccccc;
-      margin-top: 8px;
-      padding-top: 8px;
-    }
-
-    .city-add-box label {
-      display: block;
-      margin-bottom: 2px;
-      font-weight: bold;
-    }
-
-    .city-add-box input[type="text"],
-    .city-add-box input[type="url"] {
-      width: 100%;
-      box-sizing: border-box;
-      margin: 2px 0 6px 0;
-    }
-
     .footer {
       font-size: 12px;
       color: #333333;
@@ -327,7 +263,6 @@
   </style>
 </head>
 <body>
-  <!-- Верхняя панель городов и переключатель языка -->
   <div class="top-bar">
     <div id="cityLinks" class="city-links"></div>
     <div class="lang-switcher">
@@ -339,11 +274,9 @@
 
   <hr />
 
-  <!-- Блок 3 классических форм поиска -->
   <div class="action-block">
     <div id="chooseActionTitle" class="action-title"></div>
 
-    <!-- 1. Випуск на дату -->
     <form id="formByDate" class="form-row">
       <span id="labelDispatchFor" class="form-label"></span>
       <input type="date" id="dateInput" value="2026-12-20" />
@@ -354,7 +287,6 @@
       </label>
     </form>
 
-    <!-- 2. Машини, що працюють на маршруті -->
     <form id="formByRoute" class="form-row">
       <span id="labelByRouteTitle" class="form-label"></span>
       <select id="routeTypeSelect"></select>
@@ -363,7 +295,6 @@
       <button type="submit" id="btnShowRoute"></button>
     </form>
 
-    <!-- 3. Маршрути, на яких працює машина -->
     <form id="formByVehicle" class="form-row">
       <span id="labelByVehicleTitle" class="form-label"></span>
       <select id="bortTypeSelect"></select>
@@ -375,31 +306,22 @@
 
   <hr />
 
-  <!-- Контейнер вывода результатов -->
   <div id="resultContainer" class="hidden"></div>
 
   <hr />
 
-  <!-- Подвал -->
   <div class="footer">
     <span>(C) kstat-clone</span>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. КОНСТАНТЫ И НАСТРОЙКИ
-    // =========================================================================
     const STORAGE_LANG_KEY = "kstat_lang";
     const STORAGE_CITIES_KEY = "kstat_cities";
     const STORAGE_ACTIVE_CITY_KEY = "kstat_active_city";
     const DEFAULT_CITY_ID = "default-city";
     const TODAY_ISO = "2026-12-20";
-
     const DEMO_DATA = [];
 
-    // =========================================================================
-    // 2. ПЕРЕВОДЫ (UA / RU / EN)
-    // =========================================================================
     const I18N = {
       ua: {
         defaultCityName: "Нове Данилове",
@@ -411,20 +333,12 @@
         routeWord: "маршрут",
         byVehicleTitle: "Маршрути, на яких працює машина:",
         bortWord: "бортовий номер",
-        types: {
-          bus: "Автобус",
-          trol: "Тролейбус",
-          tram: "Трамвай"
-        },
+        types: { bus: "Автобус", trol: "Тролейбус", tram: "Трамвай" },
         view1Heading: (d) => `Випуск за <b>${d}</b>`,
         view1Summary: (b, tr, tl) => `Автобусів: ${b}, трамваїв: ${tr}, тролейбусів: ${tl}`,
         view2Heading: (t, r) => `Машини, що працюють на маршруті: ${t} ${r}`,
         view3Heading: (t, b) => `Маршрути, на яких працює машина: ${t} ${b}`,
-        colRoute: "Маршрут",
-        colNumbers: "Бортові номери",
-        colCount: "Кількість",
-        colDate: "Дата",
-        colMachines: "Машини",
+        colRoute: "Маршрут", colNumbers: "Бортові номери", colCount: "Кількість", colDate: "Дата", colMachines: "Машини",
         emptyResult: "Немає даних за вибраними параметрами.",
         noCsvMsg: (city) => `Для міста «${city}» не вказано посилання на CSV.`,
         months: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"],
@@ -441,20 +355,12 @@
         routeWord: "маршрут",
         byVehicleTitle: "Маршруты, на которых работает машина:",
         bortWord: "бортовой номер",
-        types: {
-          bus: "Автобус",
-          trol: "Троллейбус",
-          tram: "Трамвай"
-        },
+        types: { bus: "Автобус", trol: "Троллейбус", tram: "Трамвай" },
         view1Heading: (d) => `Выпуск за <b>${d}</b>`,
         view1Summary: (b, tr, tl) => `Автобусов: ${b}, трамваев: ${tr}, троллейбусов: ${tl}`,
         view2Heading: (t, r) => `Машины, работающие на маршруте: ${t} ${r}`,
         view3Heading: (t, b) => `Маршруты, на которых работает машина: ${t} ${b}`,
-        colRoute: "Маршрут",
-        colNumbers: "Бортовые номера",
-        colCount: "Количество",
-        colDate: "Дата",
-        colMachines: "Машины",
+        colRoute: "Маршрут", colNumbers: "Бортовые номера", colCount: "Количество", colDate: "Дата", colMachines: "Машины",
         emptyResult: "Нет данных по выбранным параметрам.",
         noCsvMsg: (city) => `Для города «${city}» не указана ссылка на CSV.`,
         months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
@@ -471,20 +377,12 @@
         routeWord: "route",
         byVehicleTitle: "Routes operated by vehicle:",
         bortWord: "fleet number",
-        types: {
-          bus: "Bus",
-          trol: "Trolleybus",
-          tram: "Tram"
-        },
+        types: { bus: "Bus", trol: "Trolleybus", tram: "Tram" },
         view1Heading: (d) => `Dispatch for <b>${d}</b>`,
         view1Summary: (b, tr, tl) => `Buses: ${b}, trams: ${tr}, trolleybuses: ${tl}`,
         view2Heading: (t, r) => `Vehicles on route: ${t} ${r}`,
         view3Heading: (t, b) => `Routes for vehicle: ${t} ${b}`,
-        colRoute: "Route",
-        colNumbers: "Fleet numbers",
-        colCount: "Count",
-        colDate: "Date",
-        colMachines: "Vehicles",
+        colRoute: "Route", colNumbers: "Fleet numbers", colCount: "Count", colDate: "Date", colMachines: "Vehicles",
         emptyResult: "No data for the selected criteria.",
         noCsvMsg: (city) => `No CSV link configured for "${city}".`,
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -493,11 +391,6 @@
       }
     };
 
-    // =========================================================================
-    // 3. СПИСОК ГОРОДОВ (РЕДАКТИРУЕШЬ ТОЛЬКО ТЫ В КОДЕ НА GITHUB)
-    // =========================================================================
-    // Чтобы добавить новый город для ВСЕХ игроков — просто добавь строку в этот массив:
-    // { id: "city-2", name: "Название города", csvUrl: "https://.../gviz/tq?tqx=out:csv", isDefault: false }
     function createDefaultCities() {
       return [
         {
@@ -510,28 +403,10 @@
     }
 
     function safeGetStorage(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch (_) {
-        return null;
-      }
+      try { return localStorage.getItem(key); } catch (_) { return null; }
     }
-
     function safeSetStorage(key, val) {
-      try {
-        localStorage.setItem(key, val);
-      } catch (_) {}
-    }
-
-    function loadCitiesFromStorage() {
-      try {
-        const raw = safeGetStorage(STORAGE_CITIES_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (_) {}
-      return createDefaultCities();
+      try { localStorage.setItem(key, val); } catch (_) {}
     }
 
     const state = {
@@ -542,37 +417,17 @@
       lastView: null
     };
 
-    function saveCities() {
-      safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
-    }
-
-    function t() {
-      return I18N[state.lang] || I18N.ua;
-    }
-
-    function getCityDisplayName(city) {
-      if (city.name && city.name.trim()) return city.name.trim();
-      return t().defaultCityName;
-    }
-
+    function saveCities() { safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId); }
+    function t() { return I18N[state.lang] || I18N.ua; }
+    function getCityDisplayName(city) { return (city.name && city.name.trim()) ? city.name.trim() : t().defaultCityName; }
     function getActiveCity() {
       let city = state.cities.find((c) => c.id === state.activeCityId);
-      if (!city) {
-        city = state.cities[0];
-        state.activeCityId = city.id;
-      }
+      if (!city) { city = state.cities[0]; state.activeCityId = city.id; }
       return city;
     }
 
-    // =========================================================================
-    // 4. УТИЛИТЫ
-    // =========================================================================
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function formatDisplayDate(iso) {
@@ -606,56 +461,41 @@
 
     function parseCSV(text) {
       const rows = [];
-      let row = [];
-      let cell = "";
-      let inQuotes = false;
+      let row = [], cell = "", inQuotes = false;
 
       for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') {
-          cell += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) {
-          row.push(cell.trim());
-          cell = "";
-        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (cell.length > 0 || row.length > 0) {
-            row.push(cell.trim());
-            rows.push(row);
-            row = [];
-            cell = "";
-          }
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
           if (ch === "\r" && next === "\n") i++;
-        } else {
-          cell += ch;
-        }
+        } else { cell += ch; }
       }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell.trim());
-        rows.push(row);
-      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); }
       if (!rows.length) return [];
 
       const first = (rows[0][0] || "").toLowerCase();
       const start = first.includes("date") || first.includes("дата") ? 1 : 0;
 
-      return rows
-        .slice(start)
-        .filter((c) => c.length >= 4 && c[0] && c[2] && c[3])
-        .map((c) => ({
-          date: normalizeDate(c[0]),
+      let lastDate = "";
+      const result = [];
+      for (const c of rows.slice(start)) {
+        if (!Array.isArray(c) || c.length < 4 || !c[2] || !c[3]) continue;
+        const normDate = c[0] ? normalizeDate(c[0]) : lastDate;
+        if (!normDate) continue;
+        lastDate = normDate;
+        result.push({
+          date: normDate,
           type: normalizeType(c[1]),
           route: String(c[2]).trim(),
           bort: String(c[3]).trim()
-        }));
+        });
+      }
+      return result;
     }
 
-    // =========================================================================
-    // 5. ПЕРЕВОД, ШАПКА ГОРОДОВ И ПАНЕЛЬ УПРАВЛЕНИЯ
-    // =========================================================================
     function renderCityBar() {
       const active = getActiveCity();
       document.getElementById("cityLinks").innerHTML = state.cities.map((city, i) => {
@@ -665,10 +505,6 @@
           ? `<a class="active-city" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`
           : `<a href="#${escapeHtml(city.id)}" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`;
       }).join("");
-    }
-
-    function renderCityManageTable() {
-      // Панель управления скрыта — города редактируются только владельцем в коде.
     }
 
     function fillTypeSelect(id) {
@@ -686,11 +522,9 @@
     function applyLanguage() {
       const dict = t();
       document.documentElement.lang = state.lang;
-
       document.querySelectorAll(".lang-switcher a").forEach((a) => {
         a.classList.toggle("active-lang", a.dataset.lang === state.lang);
       });
-
       document.getElementById("chooseActionTitle").textContent = dict.chooseAction;
       document.getElementById("labelDispatchFor").textContent = dict.dispatchFor;
       document.getElementById("btnShowDate").textContent = dict.showBtn;
@@ -707,9 +541,6 @@
       if (state.lastView) renderView(state.lastView);
     }
 
-    // =========================================================================
-    // 6. РЕНДЕР 3 ВИДОВ (ТОЧНО КАК НА СКРИНШОТАХ)
-    // =========================================================================
     function renderView(view) {
       state.lastView = view;
       const box = document.getElementById("resultContainer");
@@ -723,75 +554,39 @@
         return;
       }
 
-      // -----------------------------------------------------------------------
-      // ВИД 1: «Випуск на дату» (скриншот 1)
-      // -----------------------------------------------------------------------
       if (view.mode === "date") {
         const { date, includeLow } = view;
         const countsAll = {};
-        scoped.forEach((r) => {
-          const k = r.type + "|" + r.bort;
-          countsAll[k] = (countsAll[k] || 0) + 1;
-        });
+        scoped.forEach((r) => { const k = r.type + "|" + r.bort; countsAll[k] = (countsAll[k] || 0) + 1; });
 
         let dayRows = scoped.filter((r) => r.date === date);
-        if (!includeLow) {
-          dayRows = dayRows.filter((r) => (countsAll[r.type + "|" + r.bort] || 0) >= 2);
-        }
+        if (!includeLow) dayRows = dayRows.filter((r) => (countsAll[r.type + "|" + r.bort] || 0) >= 2);
 
-        const busSet = new Set();
-        const tramSet = new Set();
-        const trolSet = new Set();
-        const routeMap = {};
-
+        const busSet = new Set(), tramSet = new Set(), trolSet = new Set(), routeMap = {};
         dayRows.forEach((r) => {
           if (r.type === "bus") busSet.add(r.bort);
           if (r.type === "tram") tramSet.add(r.bort);
           if (r.type === "trol") trolSet.add(r.bort);
-
           const key = r.type + "|" + r.route;
           if (!routeMap[key]) routeMap[key] = { type: r.type, route: r.route, borts: new Set() };
           routeMap[key].borts.add(r.bort);
         });
 
-        const groups = Object.values(routeMap).sort((a, b) =>
-          a.route.localeCompare(b.route, undefined, { numeric: true })
-        );
-
+        const groups = Object.values(routeMap).sort((a, b) => a.route.localeCompare(b.route, undefined, { numeric: true }));
         let html = `
           <div class="result-heading">${dict.view1Heading(formatDisplayDate(date))}</div>
           <div class="result-summary">${escapeHtml(dict.view1Summary(busSet.size, tramSet.size, trolSet.size))}</div>
         `;
-
-        if (!groups.length) {
-          box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
-          return;
-        }
+        if (!groups.length) { box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`; return; }
 
         html += `
           <table class="kstat-table">
-            <thead>
-              <tr>
-                <th style="width:120px;">${escapeHtml(dict.colRoute)}</th>
-                <th>${escapeHtml(dict.colNumbers)}</th>
-                <th style="width:90px;">${escapeHtml(dict.colCount)}</th>
-              </tr>
-            </thead>
+            <thead><tr><th style="width:120px;">${escapeHtml(dict.colRoute)}</th><th>${escapeHtml(dict.colNumbers)}</th><th style="width:90px;">${escapeHtml(dict.colCount)}</th></tr></thead>
             <tbody>
               ${groups.map((g) => {
-                const sortedBorts = Array.from(g.borts).sort((a, b) =>
-                  a.localeCompare(b, undefined, { numeric: true })
-                );
-                const bortLinks = sortedBorts
-                  .map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${g.type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`)
-                  .join(" ");
-                return `
-                  <tr>
-                    <td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${escapeHtml(g.route)}">${escapeHtml(g.route)}</a></td>
-                    <td>${bortLinks}</td>
-                    <td class="num-col">${sortedBorts.length}</td>
-                  </tr>
-                `;
+                const sortedBorts = Array.from(g.borts).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+                const bortLinks = sortedBorts.map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${g.type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`).join(" ");
+                return `<tr><td><a class="route-link" href="#route" data-action="route" data-type="${g.type}" data-route="${escapeHtml(g.route)}">${escapeHtml(g.route)}</a></td><td>${bortLinks}</td><td class="num-col">${sortedBorts.length}</td></tr>`;
               }).join("")}
             </tbody>
           </table>
@@ -800,51 +595,23 @@
         return;
       }
 
-      // -----------------------------------------------------------------------
-      // ВИД 2: «Машини, що працюють на маршруті» (скриншот 2)
-      // -----------------------------------------------------------------------
       if (view.mode === "route") {
         const { type, route } = view;
         const rows = scoped.filter((r) => r.type === type && r.route.toLowerCase() === route.toLowerCase());
         const byDate = {};
-
-        rows.forEach((r) => {
-          if (!byDate[r.date]) byDate[r.date] = new Set();
-          byDate[r.date].add(r.bort);
-        });
-
+        rows.forEach((r) => { if (!byDate[r.date]) byDate[r.date] = new Set(); byDate[r.date].add(r.bort); });
         const dates = Object.keys(byDate).sort().reverse();
         let html = `<div class="result-heading">${escapeHtml(dict.view2Heading(dict.types[type] || type, route))}</div>`;
-
-        if (!dates.length) {
-          box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`;
-          return;
-        }
+        if (!dates.length) { box.innerHTML = html + `<div class="empty-msg">${escapeHtml(dict.emptyResult)}</div>`; return; }
 
         html += `
           <table class="kstat-table">
-            <thead>
-              <tr>
-                <th style="width:120px;">${escapeHtml(dict.colDate)}</th>
-                <th>${escapeHtml(dict.colMachines)}</th>
-                <th style="width:90px;">${escapeHtml(dict.colCount)}</th>
-              </tr>
-            </thead>
+            <thead><tr><th style="width:120px;">${escapeHtml(dict.colDate)}</th><th>${escapeHtml(dict.colMachines)}</th><th style="width:90px;">${escapeHtml(dict.colCount)}</th></tr></thead>
             <tbody>
               ${dates.map((d) => {
-                const sortedBorts = Array.from(byDate[d]).sort((a, b) =>
-                  a.localeCompare(b, undefined, { numeric: true })
-                );
-                const bortLinks = sortedBorts
-                  .map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`)
-                  .join(" ");
-                return `
-                  <tr>
-                    <td><a class="date-link" href="#date" data-action="date" data-date="${escapeHtml(d)}">${escapeHtml(d)}</a></td>
-                    <td>${bortLinks}</td>
-                    <td class="num-col">${sortedBorts.length}</td>
-                  </tr>
-                `;
+                const sortedBorts = Array.from(byDate[d]).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+                const bortLinks = sortedBorts.map((b) => `<a class="bort-link" href="#bort" data-action="bort" data-type="${type}" data-bort="${escapeHtml(b)}">${escapeHtml(b)}</a>`).join(" ");
+                return `<tr><td><a class="date-link" href="#date" data-action="date" data-date="${escapeHtml(d)}">${escapeHtml(d)}</a></td><td>${bortLinks}</td><td class="num-col">${sortedBorts.length}</td></tr>`;
               }).join("")}
             </tbody>
           </table>
@@ -853,14 +620,10 @@
         return;
       }
 
-      // -----------------------------------------------------------------------
-      // ВИД 3: «Маршрути, на яких працює машина» — календарь (скриншот 3)
-      // -----------------------------------------------------------------------
       if (view.mode === "bort") {
         const { type, bort, year, month } = view;
         const rows = scoped.filter((r) => r.type === type && r.bort.toLowerCase() === bort.toLowerCase());
         const byDay = {};
-
         rows.forEach((r) => {
           const p = r.date.split("-");
           if (p.length !== 3) return;
@@ -872,34 +635,23 @@
         });
 
         const firstDay = new Date(year, month, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Пн = 0
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-
         const todayParts = TODAY_ISO.split("-").map(Number);
         const isCurrentMonth = todayParts[0] === year && todayParts[1] - 1 === month;
 
-        let weeksHtml = "";
-        let day = 1;
-        let weekIdx = 0;
-
+        let weeksHtml = "", day = 1, weekIdx = 0;
         while (day <= daysInMonth) {
-          const altClass = weekIdx % 2 === 0 ? " class=\"cal-week-alt\"" : "";
+          const altClass = weekIdx % 2 === 0 ? ' class="cal-week-alt"' : "";
           let cells = "";
           for (let col = 0; col < 7; col++) {
             if ((weekIdx === 0 && col < startOffset) || day > daysInMonth) {
               cells += `<td class="cal-empty"></td>`;
             } else {
               const isToday = isCurrentMonth && day === todayParts[2];
-              const dayLabel = day === 1 || day === daysInMonth
-                ? `${day} ${dict.monthsGen[month]}`
-                : String(day);
+              const dayLabel = (day === 1 || day === daysInMonth) ? `${day} ${dict.monthsGen[month]}` : String(day);
               const routesText = byDay[day] ? byDay[day].join(", ") : "-";
-              cells += `
-                <td${isToday ? ' class="cal-today"' : ""}>
-                  <div class="cal-day-num">${escapeHtml(dayLabel)}</div>
-                  <div class="cal-routes">${escapeHtml(routesText)}</div>
-                </td>
-              `;
+              cells += `<td${isToday ? ' class="cal-today"' : ""}><div class="cal-day-num">${escapeHtml(dayLabel)}</div><div class="cal-routes">${escapeHtml(routesText)}</div></td>`;
               day++;
             }
           }
@@ -915,9 +667,7 @@
             <button type="button" id="calNext">&gt;</button>
           </div>
           <table class="cal-table">
-            <thead>
-              <tr>${dict.weekdays.map((w) => `<th>${escapeHtml(w)}</th>`).join("")}</tr>
-            </thead>
+            <thead><tr>${dict.weekdays.map((w) => `<th>${escapeHtml(w)}</th>`).join("")}</tr></thead>
             <tbody>${weeksHtml}</tbody>
           </table>
         `;
@@ -933,120 +683,31 @@
       }
     }
 
-    // =========================================================================
-    // 7. ЗАГРУЗКА CSV ДЛЯ КОНКРЕТНОГО ГОРОДА
-    // =========================================================================
     async function loadCityCsv(city, silent = false) {
       if (!city || !city.csvUrl) return;
       try {
         const res = await fetch(city.csvUrl, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const parsed = parseCSV(await res.text());
-        if (!parsed.length) throw new Error("Empty CSV");
+        const text = await res.text();
+        const parsed = parseCSV(text);
+        if (!parsed.length) {
+          console.warn("CSV вернул 0 строк (возможно, кэш или пустой лист):", text.slice(0, 200));
+          throw new Error("Empty CSV");
+        }
         state.cityRecords[city.id] = parsed;
         if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
       } catch (err) {
-        if (!silent) {
-          console.error("CSV load error:", err);
-        }
-      }
-    }
-
-    // =========================================================================
-    // 8. ОБРАБОТЧИКИ СОБЫТИЙ
-    // =========================================================================
-    document.querySelectorAll(".lang-switcher a").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        state.lang = a.dataset.lang;
-        try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_) {}
-        applyLanguage();
-      });
-    });
-
-    document.getElementById("cityLinks").addEventListener("click", (e) => {
-      const link = e.target.closest("[data-city-id]");
-      if (!link) return;
-      e.preventDefault();
-      state.activeCityId = link.dataset.cityId;
-      saveCities();
-      renderCityBar();
-      const active = getActiveCity();
-      if (active.csvUrl && !state.cityRecords[active.id]) {
-        loadCityCsv(active, true);
-      }
-      if (state.lastView) renderView(state.lastView);
-    });
-
-    document.getElementById("formByDate").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const date = document.getElementById("dateInput").value || TODAY_ISO;
-      const includeLow = document.getElementById("includeLowCheck").checked;
-      renderView({ mode: "date", date, includeLow });
-    });
-
-    document.getElementById("formByRoute").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const type = document.getElementById("routeTypeSelect").value;
-      const route = document.getElementById("routeInput").value.trim();
-      if (!route) return;
-      renderView({ mode: "route", type, route });
-    });
-
-    document.getElementById("formByVehicle").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const type = document.getElementById("bortTypeSelect").value;
-      const bort = document.getElementById("bortInput").value.trim();
-      if (!bort) return;
-      const parts = TODAY_ISO.split("-").map(Number);
-      renderView({ mode: "bort", type, bort, year: parts[0], month: parts[1] - 1 });
-    });
-
-    // Клики по маршрутам, бортам и датам внутри таблиц
-    document.getElementById("resultContainer").addEventListener("click", (e) => {
-      const link = e.target.closest("[data-action]");
-      if (!link) return;
-      e.preventDefault();
-      const action = link.dataset.action;
-
-      if (action === "route") {
-        document.getElementById("routeTypeSelect").value = link.dataset.type;
-        document.getElementById("routeInput").value = link.dataset.route;
-        renderView({ mode: "route", type: link.dataset.type, route: link.dataset.route });
-      } else if (action === "bort") {
-        document.getElementById("bortTypeSelect").value = link.dataset.type;
-        document.getElementById("bortInput").value = link.dataset.bort;
-        const parts = TODAY_ISO.split("-").map(Number);
-        renderView({ mode: "bort", type: link.dataset.type, bort: link.dataset.bort, year: parts[0], month: parts[1] - 1 });
-      } else if (action === "date") {
-        document.getElementById("dateInput").value = link.dataset.date;
-        renderView({ mode: "date", date: link.dataset.date, includeLow: document.getElementById("includeLowCheck").checked });
-      }
-    });
-
-    // =========================================================================
-    // 9. ИНИЦИАЛИЗАЦИЯ
-    // =========================================================================
-    function initApp() {
-      try {
-        applyLanguage();
-        renderView({ mode: "date", date: TODAY_ISO, includeLow: true });
-        const active = getActiveCity();
-        if (active && active.csvUrl) loadCityCsv(active, true);
-      } catch (err) {
+        if (!silent) console.error("CSV load error:", err);
         const box = document.getElementById("resultContainer");
-        if (box) {
+        if (box && !state.cityRecords[city.id]) {
           box.classList.remove("hidden");
-          box.innerHTML = `<div class="empty-msg">Ошибка запуска скрипта: ${escapeHtml(err.message)}</div>`;
+          box.innerHTML = `<div class="empty-msg">Не удалось загрузить данные из таблицы (${escapeHtml(err.message)}). Проверь доступ к CSV.</div>`;
         }
       }
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
+    else initApp();
   </script>
 </body>
 </html>
