@@ -112,7 +112,6 @@
       display: none !important;
     }
 
-    /* Таблицы (Скриншот 1 и 2) */
     .result-heading {
       margin: 4px 0 2px 0;
       font-size: 13px;
@@ -175,7 +174,6 @@
       text-decoration: underline;
     }
 
-    /* Календарь для бортового номера (Скриншот 3) */
     .cal-header {
       display: flex;
       align-items: center;
@@ -248,66 +246,8 @@
       max-width: 900px;
     }
 
-    /* Панель настроек и городов */
-    .settings-panel {
-      margin-top: 10px;
-      padding: 10px;
-      border: 1px solid #999999;
-      background-color: #f7f7f7;
-      max-width: 760px;
-      font-size: 12px;
-    }
-
-    .settings-status {
-      margin-top: 6px;
-      color: #006600;
-    }
-
     .settings-error {
       color: #990000;
-    }
-
-    .city-manage-table {
-      border-collapse: collapse;
-      width: 100%;
-      margin: 6px 0 8px 0;
-      font-size: 12px;
-      background-color: #ffffff;
-    }
-
-    .city-manage-table th {
-      background-color: #777777;
-      color: #ffffff;
-      font-weight: bold;
-      text-align: left;
-      padding: 3px 6px;
-      border: 1px solid #555555;
-    }
-
-    .city-manage-table td {
-      padding: 3px 6px;
-      border: 1px solid #999999;
-      vertical-align: middle;
-      word-break: break-all;
-    }
-
-    .city-add-box {
-      border-top: 1px solid #cccccc;
-      margin-top: 8px;
-      padding-top: 8px;
-    }
-
-    .city-add-box label {
-      display: block;
-      margin-bottom: 2px;
-      font-weight: bold;
-    }
-
-    .city-add-box input[type="text"],
-    .city-add-box input[type="url"] {
-      width: 100%;
-      box-sizing: border-box;
-      margin: 2px 0 6px 0;
     }
 
     .footer {
@@ -327,7 +267,6 @@
   </style>
 </head>
 <body>
-  <!-- Верхняя панель городов и переключатель языка -->
   <div class="top-bar">
     <div id="cityLinks" class="city-links"></div>
     <div class="lang-switcher">
@@ -339,11 +278,9 @@
 
   <hr />
 
-  <!-- Блок 3 классических форм поиска -->
   <div class="action-block">
     <div id="chooseActionTitle" class="action-title"></div>
 
-    <!-- 1. Випуск на дату -->
     <form id="formByDate" class="form-row">
       <span id="labelDispatchFor" class="form-label"></span>
       <input type="date" id="dateInput" value="2026-12-20" />
@@ -354,7 +291,6 @@
       </label>
     </form>
 
-    <!-- 2. Машини, що працюють на маршруті -->
     <form id="formByRoute" class="form-row">
       <span id="labelByRouteTitle" class="form-label"></span>
       <select id="routeTypeSelect"></select>
@@ -363,7 +299,6 @@
       <button type="submit" id="btnShowRoute"></button>
     </form>
 
-    <!-- 3. Маршрути, на яких працює машина -->
     <form id="formByVehicle" class="form-row">
       <span id="labelByVehicleTitle" class="form-label"></span>
       <select id="bortTypeSelect"></select>
@@ -375,31 +310,21 @@
 
   <hr />
 
-  <!-- Контейнер вывода результатов -->
   <div id="resultContainer" class="hidden"></div>
 
   <hr />
 
-  <!-- Подвал -->
   <div class="footer">
     <span>(C) kstat-clone</span>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. КОНСТАНТЫ И НАСТРОЙКИ
-    // =========================================================================
     const STORAGE_LANG_KEY = "kstat_lang";
-    const STORAGE_CITIES_KEY = "kstat_cities";
     const STORAGE_ACTIVE_CITY_KEY = "kstat_active_city";
     const DEFAULT_CITY_ID = "default-city";
     const TODAY_ISO = "2026-12-20";
-
     const DEMO_DATA = [];
 
-    // =========================================================================
-    // 2. ПЕРЕВОДЫ (UA / RU / EN)
-    // =========================================================================
     const I18N = {
       ua: {
         defaultCityName: "Нове Данилове",
@@ -411,11 +336,7 @@
         routeWord: "маршрут",
         byVehicleTitle: "Маршрути, на яких працює машина:",
         bortWord: "бортовий номер",
-        types: {
-          bus: "Автобус",
-          trol: "Тролейбус",
-          tram: "Трамвай"
-        },
+        types: { bus: "Автобус", trol: "Тролейбус", tram: "Трамвай" },
         view1Heading: (d) => `Випуск за <b>${d}</b>`,
         view1Summary: (b, tr, tl) => `Автобусів: ${b}, трамваїв: ${tr}, тролейбусів: ${tl}`,
         view2Heading: (t, r) => `Машини, що працюють на маршруті: ${t} ${r}`,
@@ -427,6 +348,7 @@
         colMachines: "Машини",
         emptyResult: "Немає даних за вибраними параметрами.",
         noCsvMsg: (city) => `Для міста «${city}» не вказано посилання на CSV.`,
+        loadError: (msg) => `Помилка завантаження CSV: ${msg}`,
         months: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"],
         monthsGen: ["січ.", "лют.", "бер.", "квіт.", "трав.", "черв.", "лип.", "серп.", "вер.", "жовт.", "лист.", "груд."],
         weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"]
@@ -441,11 +363,7 @@
         routeWord: "маршрут",
         byVehicleTitle: "Маршруты, на которых работает машина:",
         bortWord: "бортовой номер",
-        types: {
-          bus: "Автобус",
-          trol: "Троллейбус",
-          tram: "Трамвай"
-        },
+        types: { bus: "Автобус", trol: "Троллейбус", tram: "Трамвай" },
         view1Heading: (d) => `Выпуск за <b>${d}</b>`,
         view1Summary: (b, tr, tl) => `Автобусов: ${b}, трамваев: ${tr}, троллейбусов: ${tl}`,
         view2Heading: (t, r) => `Машины, работающие на маршруте: ${t} ${r}`,
@@ -457,6 +375,7 @@
         colMachines: "Машины",
         emptyResult: "Нет данных по выбранным параметрам.",
         noCsvMsg: (city) => `Для города «${city}» не указана ссылка на CSV.`,
+        loadError: (msg) => `Ошибка загрузки CSV: ${msg}`,
         months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
         monthsGen: ["янв.", "фев.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сен.", "окт.", "ноя.", "дек."],
         weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
@@ -471,11 +390,7 @@
         routeWord: "route",
         byVehicleTitle: "Routes operated by vehicle:",
         bortWord: "fleet number",
-        types: {
-          bus: "Bus",
-          trol: "Trolleybus",
-          tram: "Tram"
-        },
+        types: { bus: "Bus", trol: "Trolleybus", tram: "Tram" },
         view1Heading: (d) => `Dispatch for <b>${d}</b>`,
         view1Summary: (b, tr, tl) => `Buses: ${b}, trams: ${tr}, trolleybuses: ${tl}`,
         view2Heading: (t, r) => `Vehicles on route: ${t} ${r}`,
@@ -487,17 +402,13 @@
         colMachines: "Vehicles",
         emptyResult: "No data for the selected criteria.",
         noCsvMsg: (city) => `No CSV link configured for "${city}".`,
+        loadError: (msg) => `CSV load error: ${msg}`,
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         monthsGen: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
       }
     };
 
-    // =========================================================================
-    // 3. СПИСОК ГОРОДОВ (РЕДАКТИРУЕШЬ ТОЛЬКО ТЫ В КОДЕ НА GITHUB)
-    // =========================================================================
-    // Чтобы добавить новый город для ВСЕХ игроков — просто добавь строку в этот массив:
-    // { id: "city-2", name: "Название города", csvUrl: "https://.../gviz/tq?tqx=out:csv", isDefault: false }
     function createDefaultCities() {
       return [
         {
@@ -510,28 +421,11 @@
     }
 
     function safeGetStorage(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch (_) {
-        return null;
-      }
+      try { return localStorage.getItem(key); } catch (_) { return null; }
     }
 
     function safeSetStorage(key, val) {
-      try {
-        localStorage.setItem(key, val);
-      } catch (_) {}
-    }
-
-    function loadCitiesFromStorage() {
-      try {
-        const raw = safeGetStorage(STORAGE_CITIES_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (_) {}
-      return createDefaultCities();
+      try { localStorage.setItem(key, val); } catch (_) {}
     }
 
     const state = {
@@ -539,20 +433,16 @@
       cities: createDefaultCities(),
       activeCityId: safeGetStorage(STORAGE_ACTIVE_CITY_KEY) || DEFAULT_CITY_ID,
       cityRecords: {},
+      cityErrors: {},
       lastView: null
     };
-
-    function saveCities() {
-      safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
-    }
 
     function t() {
       return I18N[state.lang] || I18N.ua;
     }
 
     function getCityDisplayName(city) {
-      if (city.name && city.name.trim()) return city.name.trim();
-      return t().defaultCityName;
+      return city.name && city.name.trim() ? city.name.trim() : t().defaultCityName;
     }
 
     function getActiveCity() {
@@ -564,21 +454,17 @@
       return city;
     }
 
-    // =========================================================================
-    // 4. УТИЛИТЫ
-    // =========================================================================
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     function formatDisplayDate(iso) {
       const parts = String(iso || "").split("-");
-      if (parts.length !== 3) return iso;
-      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+      return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : iso;
     }
 
     function normalizeDate(raw) {
@@ -653,22 +539,15 @@
         }));
     }
 
-    // =========================================================================
-    // 5. ПЕРЕВОД, ШАПКА ГОРОДОВ И ПАНЕЛЬ УПРАВЛЕНИЯ
-    // =========================================================================
     function renderCityBar() {
       const active = getActiveCity();
       document.getElementById("cityLinks").innerHTML = state.cities.map((city, i) => {
-        const sep = i < state.cities.length - 1 ? `<span class="city-sep">&middot;</span>` : "";
+        const sep = i < state.cities.length - 1 ? `<span class="city-sep">·</span>` : "";
         const label = getCityDisplayName(city);
         return active.id === city.id
           ? `<a class="active-city" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`
           : `<a href="#${escapeHtml(city.id)}" data-city-id="${escapeHtml(city.id)}">${escapeHtml(label)}</a>${sep}`;
       }).join("");
-    }
-
-    function renderCityManageTable() {
-      // Панель управления скрыта — города редактируются только владельцем в коде.
     }
 
     function fillTypeSelect(id) {
@@ -707,9 +586,6 @@
       if (state.lastView) renderView(state.lastView);
     }
 
-    // =========================================================================
-    // 6. РЕНДЕР 3 ВИДОВ (ТОЧНО КАК НА СКРИНШОТАХ)
-    // =========================================================================
     function renderView(view) {
       state.lastView = view;
       const box = document.getElementById("resultContainer");
@@ -718,14 +594,16 @@
       const scoped = getScoped();
       box.classList.remove("hidden");
 
+      if (state.cityErrors[activeCity.id] && scoped.length === 0) {
+        box.innerHTML = `<div class="empty-msg settings-error">${escapeHtml(dict.loadError(state.cityErrors[activeCity.id]))}</div>`;
+        return;
+      }
+
       if (scoped.length === 0 && !activeCity.csvUrl) {
         box.innerHTML = `<div class="empty-msg">${escapeHtml(dict.noCsvMsg(getCityDisplayName(activeCity)))}</div>`;
         return;
       }
 
-      // -----------------------------------------------------------------------
-      // ВИД 1: «Випуск на дату» (скриншот 1)
-      // -----------------------------------------------------------------------
       if (view.mode === "date") {
         const { date, includeLow } = view;
         const countsAll = {};
@@ -800,9 +678,6 @@
         return;
       }
 
-      // -----------------------------------------------------------------------
-      // ВИД 2: «Машини, що працюють на маршруті» (скриншот 2)
-      // -----------------------------------------------------------------------
       if (view.mode === "route") {
         const { type, route } = view;
         const rows = scoped.filter((r) => r.type === type && r.route.toLowerCase() === route.toLowerCase());
@@ -853,9 +728,6 @@
         return;
       }
 
-      // -----------------------------------------------------------------------
-      // ВИД 3: «Маршрути, на яких працює машина» — календарь (скриншот 3)
-      // -----------------------------------------------------------------------
       if (view.mode === "bort") {
         const { type, bort, year, month } = view;
         const rows = scoped.filter((r) => r.type === type && r.bort.toLowerCase() === bort.toLowerCase());
@@ -872,9 +744,8 @@
         });
 
         const firstDay = new Date(year, month, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Пн = 0
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-
         const todayParts = TODAY_ISO.split("-").map(Number);
         const isCurrentMonth = todayParts[0] === year && todayParts[1] - 1 === month;
 
@@ -883,7 +754,7 @@
         let weekIdx = 0;
 
         while (day <= daysInMonth) {
-          const altClass = weekIdx % 2 === 0 ? " class=\"cal-week-alt\"" : "";
+          const altClass = weekIdx % 2 === 0 ? ' class="cal-week-alt"' : "";
           let cells = "";
           for (let col = 0; col < 7; col++) {
             if ((weekIdx === 0 && col < startOffset) || day > daysInMonth) {
@@ -910,9 +781,9 @@
         box.innerHTML = `
           <div class="result-heading">${escapeHtml(dict.view3Heading(dict.types[type] || type, bort))}</div>
           <div class="cal-header">
-            <button type="button" id="calPrev">&lt;</button>
+            <button type="button" id="calPrev"><</button>
             <h2 class="cal-month-title">${escapeHtml(dict.months[month])} ${year}</h2>
-            <button type="button" id="calNext">&gt;</button>
+            <button type="button" id="calNext">></button>
           </div>
           <table class="cal-table">
             <thead>
@@ -933,9 +804,6 @@
       }
     }
 
-    // =========================================================================
-    // 7. ЗАГРУЗКА CSV ДЛЯ КОНКРЕТНОГО ГОРОДА
-    // =========================================================================
     async function loadCityCsv(city, silent = false) {
       if (!city || !city.csvUrl) return;
       try {
@@ -943,23 +811,21 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const parsed = parseCSV(await res.text());
         if (!parsed.length) throw new Error("Empty CSV");
+        delete state.cityErrors[city.id];
         state.cityRecords[city.id] = parsed;
         if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
       } catch (err) {
-        if (!silent) {
-          console.error("CSV load error:", err);
-        }
+        state.cityErrors[city.id] = err.message || String(err);
+        if (!silent) console.error("CSV load error:", err);
+        if (state.activeCityId === city.id && state.lastView) renderView(state.lastView);
       }
     }
 
-    // =========================================================================
-    // 8. ОБРАБОТЧИКИ СОБЫТИЙ
-    // =========================================================================
     document.querySelectorAll(".lang-switcher a").forEach((a) => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
         state.lang = a.dataset.lang;
-        try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_) {}
+        safeSetStorage(STORAGE_LANG_KEY, state.lang);
         applyLanguage();
       });
     });
@@ -969,7 +835,7 @@
       if (!link) return;
       e.preventDefault();
       state.activeCityId = link.dataset.cityId;
-      saveCities();
+      safeSetStorage(STORAGE_ACTIVE_CITY_KEY, state.activeCityId);
       renderCityBar();
       const active = getActiveCity();
       if (active.csvUrl && !state.cityRecords[active.id]) {
@@ -998,55 +864,49 @@
       const type = document.getElementById("bortTypeSelect").value;
       const bort = document.getElementById("bortInput").value.trim();
       if (!bort) return;
-      const parts = TODAY_ISO.split("-").map(Number);
-      renderView({ mode: "bort", type, bort, year: parts[0], month: parts[1] - 1 });
+      const [y, m] = TODAY_ISO.split("-").map(Number);
+      renderView({ mode: "bort", type, bort, year: y, month: m - 1 });
     });
 
-    // Клики по маршрутам, бортам и датам внутри таблиц
     document.getElementById("resultContainer").addEventListener("click", (e) => {
       const link = e.target.closest("[data-action]");
       if (!link) return;
       e.preventDefault();
-      const action = link.dataset.action;
 
-      if (action === "route") {
-        document.getElementById("routeTypeSelect").value = link.dataset.type;
-        document.getElementById("routeInput").value = link.dataset.route;
-        renderView({ mode: "route", type: link.dataset.type, route: link.dataset.route });
+      const action = link.dataset.action;
+      if (action === "date") {
+        const date = link.dataset.date;
+        document.getElementById("dateInput").value = date;
+        const includeLow = document.getElementById("includeLowCheck").checked;
+        renderView({ mode: "date", date, includeLow });
+      } else if (action === "route") {
+        const type = link.dataset.type;
+        const route = link.dataset.route;
+        document.getElementById("routeTypeSelect").value = type;
+        document.getElementById("routeInput").value = route;
+        renderView({ mode: "route", type, route });
       } else if (action === "bort") {
-        document.getElementById("bortTypeSelect").value = link.dataset.type;
-        document.getElementById("bortInput").value = link.dataset.bort;
-        const parts = TODAY_ISO.split("-").map(Number);
-        renderView({ mode: "bort", type: link.dataset.type, bort: link.dataset.bort, year: parts[0], month: parts[1] - 1 });
-      } else if (action === "date") {
-        document.getElementById("dateInput").value = link.dataset.date;
-        renderView({ mode: "date", date: link.dataset.date, includeLow: document.getElementById("includeLowCheck").checked });
+        const type = link.dataset.type;
+        const bort = link.dataset.bort;
+        document.getElementById("bortTypeSelect").value = type;
+        document.getElementById("bortInput").value = bort;
+        const [y, m] = TODAY_ISO.split("-").map(Number);
+        renderView({ mode: "bort", type, bort, year: y, month: m - 1 });
       }
     });
 
-    // =========================================================================
-    // 9. ИНИЦИАЛИЗАЦИЯ
-    // =========================================================================
-    function initApp() {
-      try {
-        applyLanguage();
-        renderView({ mode: "date", date: TODAY_ISO, includeLow: true });
-        const active = getActiveCity();
-        if (active && active.csvUrl) loadCityCsv(active, true);
-      } catch (err) {
-        const box = document.getElementById("resultContainer");
-        if (box) {
-          box.classList.remove("hidden");
-          box.innerHTML = `<div class="empty-msg">Ошибка запуска скрипта: ${escapeHtml(err.message)}</div>`;
-        }
+    (async function init() {
+      applyLanguage();
+      const activeCity = getActiveCity();
+      renderView({
+        mode: "date",
+        date: document.getElementById("dateInput").value || TODAY_ISO,
+        includeLow: document.getElementById("includeLowCheck").checked
+      });
+      if (activeCity.csvUrl) {
+        await loadCityCsv(activeCity, false);
       }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+    })();
   </script>
 </body>
 </html>
